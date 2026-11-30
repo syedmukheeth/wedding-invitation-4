@@ -1,0 +1,98 @@
+"use client";
+
+import { useRef } from "react";
+import { Countdown } from "@/engine/components/Countdown";
+import type { HeroProps } from "@/engine/components/overrides";
+import { dateParts, formatTime } from "@/engine/lib/dates";
+import { gsap, MOTION, useGSAP } from "@/engine/lib/gsap";
+import { useLang } from "@/engine/lib/i18n";
+import { Divider, Muggu } from "./ornaments";
+
+/** Paper and kumkum: the muggu draws itself behind the couple's names; the sumuhurtham leads. */
+export function Hero({ wedding: w, guestLine, revealed }: HeroProps) {
+  const root = useRef<HTMLElement>(null);
+  const { t, pick, lang } = useLang();
+  const main = w.events.find((e) => e.dayOffset === 0 && e.highlight) ?? w.events.find((e) => e.dayOffset === 0);
+  const d = dateParts(w.weddingDate, lang);
+
+  useGSAP(
+    () => {
+      const q = gsap.utils.selector(root);
+      const mm = gsap.matchMedia();
+      mm.add(MOTION, (ctx) => {
+        const { reduce } = ctx.conditions as { reduce: boolean };
+        const items = q("[data-hero]");
+        if (reduce) {
+          gsap.set(items, { autoAlpha: 1 });
+          return;
+        }
+        if (!revealed) {
+          gsap.set(items, { autoAlpha: 0 });
+          return;
+        }
+        gsap
+          .timeline({ defaults: { ease: "expo.out", duration: 1.3 } })
+          .fromTo(q('[data-hero="a"]'), { autoAlpha: 0, y: -12 }, { autoAlpha: 1, y: 0, stagger: 0.1 }, 0.1)
+          .fromTo(q('[data-hero="muggu"]'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, 0.2)
+          .fromTo(q(".muggu .draw"), { drawSVG: "0%" }, { drawSVG: "100%", duration: 2.6, ease: "power2.inOut", stagger: 0.02 }, 0.2)
+          .fromTo(q('[data-hero="b"]'), { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 1.6 }, 0.45)
+          .fromTo(q('[data-hero="c"]'), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, stagger: 0.1 }, 1.0);
+      });
+      return () => mm.revert();
+    },
+    { dependencies: [revealed], scope: root, revertOnUpdate: true },
+  );
+
+  return (
+    <header ref={root} className="hero relative isolate flex min-h-svh flex-col items-center justify-center overflow-hidden px-6 pb-20 pt-28 text-center md:pt-36">
+      <div className="paper-world absolute inset-0 -z-20" aria-hidden />
+      <div className="pasupu -bottom-[60px] -left-[70px] -z-10" aria-hidden />
+      <div className="pasupu -bottom-[80px] -right-[60px] -z-10 rotate-[130deg]" aria-hidden />
+      <Divider className="pointer-events-none absolute left-1/2 top-0 w-[min(150vw,860px)] -translate-x-1/2 text-olive" />
+
+      {w.sample ? (
+        <span data-hero="c" className="sample-badge absolute end-4 top-[calc(min(150vw,860px)/8+12px)]">
+          {t("sample")}
+        </span>
+      ) : null}
+
+      {w.invocation ? (
+        <p data-hero="a" lang="te" className="text-[clamp(17px,4.6vw,21px)] text-gold-2">
+          {w.invocation.line}
+        </p>
+      ) : null}
+
+      <div className="relative my-10 grid place-items-center">
+        <div data-hero="muggu" className="pointer-events-none absolute left-1/2 top-1/2 -z-10 w-[min(100vw,560px)] -translate-x-1/2 -translate-y-1/2">
+          <Muggu className="muggu w-full text-gold/35" />
+        </div>
+        <h1 data-hero="b" className="font-display leading-[1.3] text-ink">
+          <span className="block text-[clamp(16px,4vw,19px)] text-ink-2">{lang === "te" ? "చి." : "Chi."}</span>
+          <span className="block text-[clamp(52px,14vw,104px)]">{pick(w.couple.a.short)}</span>
+          <span className="my-2 flex justify-center text-gold" aria-hidden>
+            <svg viewBox="0 0 10 10" className="h-3.5 w-3.5">
+              <path d="M5 0 6.2 3.8 10 5 6.2 6.2 5 10 3.8 6.2 0 5 3.8 3.8Z" fill="currentColor" />
+            </svg>
+          </span>
+          <span className="block text-[clamp(16px,4vw,19px)] text-ink-2">{lang === "te" ? "చి. ల. సౌ." : "Chi. La. Sau."}</span>
+          <span className="block text-[clamp(52px,14vw,104px)]">{pick(w.couple.b.short)}</span>
+        </h1>
+      </div>
+
+      <p data-hero="c" className="mx-auto max-w-[34ch] text-[18px] leading-relaxed text-ink-2">
+        <span className="text-ink">{guestLine}</span>, {t("heroInvite")}
+      </p>
+      {main?.highlight ? (
+        <p data-hero="c" className="mt-4 text-[17px] text-gold-2">
+          {pick(main.highlight.label)}: {d.weekday}, {d.day} {d.month} {d.year}, {formatTime(main.highlight.time, lang)}
+        </p>
+      ) : null}
+      <p data-hero="c" className="mt-1 text-[16px] text-ink-2">
+        {pick(w.city)}
+      </p>
+      <div data-hero="c" className="mt-9">
+        <Countdown target={w.mainISO} />
+      </div>
+    </header>
+  );
+}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#962b1c"/>
+  <path d="M14 58V30.4C14 21.2 21.2 15.7 29.8 14.3L32 12L34.2 14.3C42.8 15.7 50 21.2 50 30.4V58" fill="none" stroke="#fbf7ee" stroke-width="2.2"/>
+  <text x="32" y="46" text-anchor="middle" font-family="Georgia, serif" font-size="17" fill="#fbf7ee">K&amp;S</text>
+</svg>

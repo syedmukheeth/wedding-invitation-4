@@ -1,0 +1,73 @@
+import type { Localized } from "../types";
+
+/** Interface strings in all supported languages. Hindi, Telugu and Urdu need a native proofread before client delivery. */
+export const UI = {
+  tapToOpen: { en: "Tap to open", hi: "खोलने के लिए छुएँ", te: "తెరవడానికి తాకండి", ur: "کھولنے کے لیے چھوئیں" },
+  openInvite: { en: "Open the invitation", hi: "निमंत्रण खोलें", te: "ఆహ్వానాన్ని తెరవండి", ur: "دعوت نامہ کھولیں" },
+  invitedTo: {
+    en: "You are invited to the wedding of",
+    hi: "शुभ विवाह में आप सादर आमंत्रित हैं",
+    te: "శుభ వివాహానికి మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము",
+    ur: "شادی کی تقریب میں آپ مدعو ہیں",
+  },
+  heroInvite: {
+    en: "with the blessings of our elders, we invite you to our wedding.",
+    hi: "बड़ों के आशीर्वाद से, हमारे शुभ विवाह में आप सादर आमंत्रित हैं।",
+    te: "పెద్దల ఆశీస్సులతో, మా వివాహానికి మిమ్మల్ని ఆహ్వానిస్తున్నాము.",
+    ur: "بزرگوں کی دعاؤں کے ساتھ، ہماری شادی میں آپ مدعو ہیں۔",
+  },
+  dear: { en: "Dear", hi: "प्रिय", te: "ప్రియమైన", ur: "عزیز" },
+  defaultGuest: { en: "family and friends", hi: "स्वजन", te: "బంధుమిత్రులు", ur: "اہلِ خانہ و احباب" },
+  amp: { en: "&", hi: "संग", te: "&", ur: "اور" },
+  days: { en: "Days", hi: "दिन", te: "రోజులు", ur: "دن" },
+  hours: { en: "Hours", hi: "घंटे", te: "గంటలు", ur: "گھنٹے" },
+  minutes: { en: "Minutes", hi: "मिनट", te: "నిమిషాలు", ur: "منٹ" },
+  seconds: { en: "Seconds", hi: "सेकंड", te: "సెకన్లు", ur: "سیکنڈ" },
+  celebrating: { en: "The celebrations have begun", hi: "उत्सव आरंभ हो चुका है", te: "వేడుకలు మొదలయ్యాయి", ur: "تقریبات شروع ہو چکی ہیں" },
+  sample: { en: "Sample invitation", hi: "नमूना निमंत्रण", te: "నమూనా ఆహ్వానం", ur: "نمونہ دعوت نامہ" },
+  sampleNote: {
+    en: "Sample invitation. Names, photos and venues are for illustration only.",
+    hi: "नमूना निमंत्रण। नाम, चित्र और स्थान केवल उदाहरण हेतु हैं।",
+    te: "నమూనా ఆహ్వానం. పేర్లు, ఫోటోలు, వేదికలు ఉదాహరణ కోసం మాత్రమే.",
+    ur: "نمونہ دعوت نامہ۔ نام، تصاویر اور مقامات صرف مثال کے لیے ہیں۔",
+  },
+  families: { en: "Our families", hi: "परिवार", te: "కుటుంబాలు", ur: "خاندان" },
+  theCouple: { en: "The bride and groom", hi: "वर और वधू", te: "వధూవరులు", ur: "دولہا اور دلہن" },
+  howItBegan: { en: "How it began", hi: "कैसे शुरू हुआ", te: "ఎలా మొదలైంది", ur: "کیسے شروع ہوا" },
+  celebrations: { en: "The celebrations", hi: "शुभ समारोह", te: "వేడుకలు", ur: "تقریبات" },
+  addToCalendar: { en: "Add to calendar", hi: "कैलेंडर में जोड़ें", te: "క్యాలెండర్‌లో చేర్చండి", ur: "کیلنڈر میں شامل کریں" },
+  directions: { en: "Directions", hi: "रास्ता देखें", te: "దారి చూపించు", ur: "راستہ دیکھیں" },
+  dressCode: { en: "Dress code", hi: "परिधान", te: "దుస్తులు", ur: "لباس" },
+  gallery: { en: "Moments", hi: "यादें", te: "జ్ఞాపకాలు", ur: "یادیں" },
+  galleryHint: { en: "Tap a photo to see it full size.", hi: "पूरा चित्र देखने के लिए छुएँ।", te: "పూర్తి ఫోటో చూడటానికి తాకండి.", ur: "پوری تصویر دیکھنے کے لیے چھوئیں۔" },
+  plan: { en: "Plan your visit", hi: "यात्रा की जानकारी", te: "ప్రయాణ సమాచారం", ur: "سفر کی معلومات" },
+  rsvpTitle: { en: "Will you join us?", hi: "क्या आप पधारेंगे?", te: "మీరు విచ్చేస్తారా?", ur: "کیا آپ تشریف لائیں گے؟" },
+  rsvpBy: { en: "Kindly reply by", hi: "कृपया इस तिथि तक उत्तर दें:", te: "దయచేసి ఈ తేదీలోపు తెలియజేయండి:", ur: "براہِ کرم اس تاریخ تک جواب دیں:" },
+  yourName: { en: "Your name", hi: "आपका नाम", te: "మీ పేరు", ur: "آپ کا نام" },
+  accept: { en: "Joyfully accept", hi: "ज़रूर आएँगे", te: "తప్పక వస్తాం", ur: "ضرور آئیں گے" },
+  decline: { en: "Regretfully decline", hi: "क्षमा करें, नहीं आ पाएँगे", te: "క్షమించండి, రాలేము", ur: "معذرت، نہیں آ سکیں گے" },
+  guests: { en: "Guests, including you", hi: "मेहमान, आप सहित", te: "అతిథులు, మీతో సహా", ur: "مہمان، آپ سمیت" },
+  fewer: { en: "One fewer guest", hi: "एक मेहमान कम", te: "ఒక అతిథి తక్కువ", ur: "ایک مہمان کم" },
+  more: { en: "One more guest", hi: "एक मेहमान और", te: "ఒక అతిథి ఎక్కువ", ur: "ایک مہمان اور" },
+  attending: { en: "Celebrations you will attend", hi: "आप किन समारोहों में आएँगे", te: "మీరు హాజరయ్యే వేడుకలు", ur: "آپ کن تقریبات میں شرکت کریں گے" },
+  message: { en: "A blessing for the couple (optional)", hi: "नवदंपति के लिए आशीर्वाद (वैकल्पिक)", te: "వధూవరులకు ఆశీస్సులు (ఐచ్ఛికం)", ur: "دولہا دلہن کے لیے دعا (اختیاری)" },
+  send: { en: "Send reply", hi: "उत्तर भेजें", te: "పంపండి", ur: "جواب بھیجیں" },
+  sending: { en: "Sending", hi: "भेज रहे हैं", te: "పంపుతున్నాం", ur: "بھیج رہے ہیں" },
+  thanksYes: { en: "Thank you. We can’t wait to celebrate with you.", hi: "धन्यवाद। आपसे मिलने की प्रतीक्षा रहेगी।", te: "ధన్యవాదాలు. మీ రాక కోసం ఎదురుచూస్తాం.", ur: "شکریہ۔ آپ سے ملنے کا انتظار رہے گا۔" },
+  thanksNo: { en: "Thank you for letting us know. You will be missed.", hi: "बताने के लिए धन्यवाद। आपकी कमी खलेगी।", te: "తెలియజేసినందుకు ధన్యవాదాలు. మిమ్మల్ని మిస్ అవుతాం.", ur: "بتانے کا شکریہ۔ آپ کی کمی محسوس ہوگی۔" },
+  demoNote: { en: "This is a sample invitation, so replies are not saved.", hi: "यह नमूना निमंत्रण है, उत्तर सहेजे नहीं जाते।", te: "ఇది నమూనా, స్పందనలు భద్రపరచబడవు.", ur: "یہ نمونہ ہے، جوابات محفوظ نہیں ہوتے۔" },
+  error: { en: "Something went wrong. Please try again.", hi: "कुछ गड़बड़ हुई। कृपया फिर से कोशिश करें।", te: "ఏదో పొరపాటు జరిగింది. మళ్ళీ ప్రయత్నించండి.", ur: "کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔" },
+  share: { en: "Share invite", hi: "निमंत्रण भेजें", te: "ఆహ్వానాన్ని పంపండి", ur: "دعوت نامہ بھیجیں" },
+  playMusic: { en: "Play music", hi: "संगीत चलाएँ", te: "సంగీతం ప్లే చేయండి", ur: "موسیقی چلائیں" },
+  pauseMusic: { en: "Pause music", hi: "संगीत रोकें", te: "సంగీతం ఆపండి", ur: "موسیقی روکیں" },
+  language: { en: "Language", hi: "भाषा", te: "భాష", ur: "زبان" },
+  close: { en: "Close", hi: "बंद करें", te: "మూసివేయి", ur: "بند کریں" },
+  previous: { en: "Previous", hi: "पिछला", te: "మునుపటి", ur: "پچھلا" },
+  next: { en: "Next", hi: "अगला", te: "తరువాత", ur: "اگلا" },
+  craftedBy: { en: "Invitation by", hi: "निमंत्रण रचना", te: "ఆహ్వాన రూపకల్పన", ur: "دعوت نامہ" },
+} satisfies Record<string, Localized>;
+
+export type UIKey = keyof typeof UI;
+
+/** Native names for the language switcher. */
+export const LANG_LABEL = { en: "EN", hi: "हिं", te: "తె", ur: "اُر" } as const;

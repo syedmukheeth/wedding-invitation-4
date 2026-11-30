@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { CardApp } from "@/card/CardApp";
+import { GuestAddress } from "@/card/GuestAddress";
 import { getWedding } from "@/content/get-wedding";
-import { GuestLine } from "@/engine/components/GuestLine";
-import { InviteApp } from "@/engine/components/InviteApp";
 import { formatDate } from "@/engine/lib/dates";
 import { sanitizeGuest } from "@/engine/lib/guest";
 
@@ -24,18 +24,21 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
   };
 }
 
-/** Reads ?to= at request time; streamed into the prerendered shell. */
-async function GuestFromParams({ searchParams }: { searchParams: SearchParams }) {
-  const name = sanitizeGuest((await searchParams).to);
-  return <GuestLine name={name} />;
+/**
+ * Demo personalisation: `?to=Ramesh Sharma ji&f=1` writes "सेवा में, Ramesh Sharma ji सपरिवार" on the envelope.
+ * Client weddings move to unguessable per-guest links (see the plan's guest system).
+ */
+async function AddressFromParams({ searchParams }: { searchParams: SearchParams }) {
+  const params = await searchParams;
+  return <GuestAddress name={sanitizeGuest(params.to)} family={params.f === "1"} />;
 }
 
 export default async function Page({ searchParams }: { searchParams: SearchParams }) {
   const wedding = await getWedding();
-  const guestLine = (
-    <Suspense fallback={<GuestLine name={null} pending />}>
-      <GuestFromParams searchParams={searchParams} />
+  const address = (
+    <Suspense fallback={<GuestAddress name={null} family={false} pending />}>
+      <AddressFromParams searchParams={searchParams} />
     </Suspense>
   );
-  return <InviteApp wedding={wedding} guestLine={guestLine} />;
+  return <CardApp wedding={wedding} address={address} />;
 }

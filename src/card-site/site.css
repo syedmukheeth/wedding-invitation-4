@@ -1,0 +1,150 @@
+/* Design 4 card: palette, Telugu typesetting, pasupu corners, the talambralu throw. */
+.card-root {
+  /* The table: dark teak. */
+  --table: #1d1712;
+  --table-bg: radial-gradient(120% 80% at 50% 0%, #2d231a, #1d1712 62%);
+  --on-table: #eadfc8;
+  --on-table-soft: #b3a68c;
+  --on-table-strong: #fbf6e8;
+  --table-accent: #e8b634;
+  /* The card: turmeric-warm paper, printed in kumkum and ink, turmeric rules. */
+  --paper: #fbf5e4;
+  --paper-2: #f4ebd2;
+  --accent: #962b1c;
+  --ink: #1f2419;
+  --ink-2: #4f5544;
+  --ink-elder: #30352a;
+  --rule: #b5821b;
+  --field: #fffcf2;
+  --fold: rgb(60 40 10 / 0.3);
+  /* The envelope: kumkum red. */
+  --env: #8e2418;
+  --env-dark: #741c12;
+  --env-line: rgb(232 182 52 / 0.55);
+  --on-env: #fbeed2;
+  --on-env-soft: #efcf8a;
+  --card-font: var(--font-ramaraja), Georgia, serif;
+  --card-local: var(--font-ramaraja), serif;
+  --card-hand: var(--font-kalam), var(--font-gurajada), cursive;
+}
+/* Telugu vowel signs need room above and below. */
+.card-root[data-lang="te"] .pk-leaf {
+  line-height: 1.7;
+}
+.card-root [lang="te"] .addr-name {
+  font-size: clamp(26px, 7.5vw, 34px);
+  line-height: 1.4;
+}
+
+.ev-heading {
+  font-family: var(--font-ramaraja), serif;
+  font-size: 26px;
+  line-height: 1.4;
+  color: var(--table-accent);
+}
+/* Pasupu pressed on each corner, with a kumkum dot. */
+.pasupu-dot {
+  position: absolute;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  background:
+    radial-gradient(circle at 50% 50%, #b3140f 0 4px, transparent 5px),
+    radial-gradient(ellipse 58% 50% at 50% 52%, rgb(232 182 52 / 0.9), rgb(232 182 52 / 0.35) 62%, transparent 74%);
+}
+.pasupu-dot.tl {
+  top: 16px;
+  left: 16px;
+}
+.pasupu-dot.tr {
+  top: 16px;
+  right: 16px;
+}
+.pasupu-dot.bl {
+  bottom: 16px;
+  left: 16px;
+}
+.pasupu-dot.br {
+  bottom: 16px;
+  right: 16px;
+}
+
+.pk-deity {
+  font-family: var(--font-ramaraja), serif;
+  color: var(--accent);
+}
+.pk-mantra {
+  margin-top: 0.3em;
+  font-family: var(--font-ramaraja), serif;
+  font-size: 1.1em;
+  color: var(--accent);
+}
+
+/* Sumuhurtham page. */
+.ritual {
+  position: relative;
+}
+.pk-big-time {
+  text-align: center;
+  font-size: 2.4em;
+  line-height: 1.1;
+  color: var(--accent);
+}
+.steps {
+  display: grid;
+  gap: 1em;
+  margin-top: 0.8em;
+  list-style: none;
+}
+.step-title {
+  color: var(--accent);
+  font-size: 1.1em;
+}
+.step-text {
+  font-size: 0.92em;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.throw {
+  min-height: 48px;
+  margin-top: 1.2em;
+  padding: 0 1.4em;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+}
+.talambralu {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+.grain {
+  position: absolute;
+  top: -12px;
+  width: 4px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e6b23a;
+  animation: grain-fall 1.6s cubic-bezier(0.4, 0, 0.8, 0.6) both;
+}
+.grain.pearl {
+  width: 6px;
+  height: 6px;
+  background: #fbf8ef;
+  box-shadow: inset -1px -1px 1px rgb(0 0 0 / 0.18);
+}
+@keyframes grain-fall {
+  to {
+    transform: translate(var(--drift), 520px) rotate(220deg);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .talambralu {
+    display: none;
+  }
+}

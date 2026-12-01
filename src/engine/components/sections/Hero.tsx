@@ -53,15 +53,28 @@ export function Hero({
     { dependencies: [revealed], scope: root, revertOnUpdate: true },
   );
 
+  // Scrolling away: the palace drifts closer and the names settle back, like a slow push-in.
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MOTION.animate, () => {
+        const st = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };
+        gsap.to(".hero-bg", { scale: 1.14, yPercent: 8, ease: "none", scrollTrigger: st });
+        gsap.to(".hero-title", { scale: 0.86, ease: "none", scrollTrigger: st });
+      });
+      return () => mm.revert();
+    },
+    { scope: root },
+  );
+
   return (
     <header
       ref={root}
       className="hero relative isolate flex min-h-svh flex-col items-center justify-center overflow-hidden px-6 pb-20 pt-16 text-center"
     >
-      <div className="absolute inset-0 -z-10" aria-hidden>
+      <div className="hero-bg absolute inset-0 -z-10" aria-hidden>
         <picture>
           <source srcSet={avif} type="image/avif" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={w.heroImage.src}
             alt=""
@@ -85,7 +98,7 @@ export function Hero({
         </p>
       ) : null}
 
-      <h1 data-hero="b" className="mt-7 pb-2 font-display italic leading-[1.1]">
+      <h1 data-hero="b" className="hero-title mt-7 pb-2 font-display italic leading-[1.1]">
         <span className="foil block text-[clamp(60px,16vw,132px)]">{pick(w.couple.a.short)}</span>
         <span className="my-1 block font-caps text-[14px] not-italic tracking-[0.2em] text-gold">{t("amp")}</span>
         <span className="foil block text-[clamp(60px,16vw,132px)]">{pick(w.couple.b.short)}</span>

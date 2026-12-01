@@ -1,33 +1,29 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { useReveals } from "../../hooks/useReveals";
 import { formatDate } from "../../lib/dates";
 import { useLang } from "../../lib/i18n";
-import type { ResolvedWedding } from "../../types";
+import { fill, useVisitor } from "../../lib/visitor";
+import type { ResolvedEvent, ResolvedWedding } from "../../types";
 import { usePetalsRef } from "../Fx";
 import { SectionHeading } from "../SectionHeading";
 
 type Status = "idle" | "sending" | "done" | "error";
 
-export function Rsvp({ wedding: w }: { wedding: ResolvedWedding }) {
+export function Rsvp({ wedding: w, events: list }: { wedding: ResolvedWedding; events: ResolvedEvent[] }) {
   const root = useRef<HTMLElement>(null);
   const petals = usePetalsRef();
   const { t, pick, lang } = useLang();
+  const v = useVisitor();
   useReveals(root);
 
-  const [name, setName] = useState("");
+  const [name, setName] = useState(v.name ?? "");
   const [attending, setAttending] = useState<boolean | null>(null);
-  const [guests, setGuests] = useState(1);
-  const [events, setEvents] = useState<string[]>(() => w.events.map((e) => e.id));
+  const [guests, setGuests] = useState(Math.min(v.seats ?? 1, w.rsvp.maxGuests));
+  const [events, setEvents] = useState<string[]>(() => list.map((e) => e.id));
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<Status>("idle");
-
-  // Prefill from the personal link (?to=Sharma Family).
-  useEffect(() => {
-    const guest = new URLSearchParams(window.location.search).get("to");
-    if (guest) setName(guest.slice(0, 60));
-  }, []);
 
   const toggleEvent = (id: string) =>
     setEvents((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]));
@@ -68,6 +64,11 @@ export function Rsvp({ wedding: w }: { wedding: ResolvedWedding }) {
         title={t("rsvpTitle")}
         hint={w.rsvpDeadline ? `${t("rsvpBy")} ${formatDate(w.rsvpDeadline, lang)}` : undefined}
       />
+      {v.seats ? (
+        <p data-reveal className="mx-auto mt-6 max-w-md text-center font-display text-[24px] italic text-gold-2">
+          {fill(t(v.seats > 1 ? "seatsKept" : "seatKept"), { seats: v.seats })}
+        </p>
+      ) : null}
 
       <div data-reveal className="mx-auto mt-12 max-w-xl rounded-2xl border border-gold/25 bg-bg-2 p-6 sm:p-9">
         {status === "done" ? (
@@ -137,7 +138,7 @@ export function Rsvp({ wedding: w }: { wedding: ResolvedWedding }) {
                 <fieldset className="field">
                   <legend className="field-label">{t("attending")}</legend>
                   <div className="mt-2 flex flex-wrap gap-2.5">
-                    {w.events.map((e) => (
+                    {list.map((e) => (
                       <button
                         key={e.id}
                         type="button"

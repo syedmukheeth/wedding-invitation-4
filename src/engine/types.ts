@@ -43,6 +43,21 @@ export type EventIconName =
   | "brunch"
   | "ceremony";
 
+/** A short muted loop that plays behind a scene (720p, about 8 s), with its still frame. */
+export interface Clip {
+  src: string;
+  poster: string;
+  /** CSS object-position for both. */
+  focus?: string;
+}
+
+/** One moment inside a function, in order: "Varmala", "Saat Phere". */
+export interface EventStep {
+  name: Localized;
+  what: Localized;
+  time?: string;
+}
+
 export interface WeddingEvent {
   id: string;
   name: Localized;
@@ -61,6 +76,16 @@ export interface WeddingEvent {
   note?: Localized;
   /** A key moment inside the event, e.g. the phera muhurat. */
   highlight?: { label: Localized; time: string };
+  /** What happens at this function, in one or two plain sentences. */
+  what?: Localized;
+  /** What the guest does there: "Wear yellow; you will be putting haldi on the groom too." */
+  yourPart?: Localized;
+  /** Footage behind the chapter; falls back to `image`. */
+  clip?: Clip;
+  /** The order of the ceremony, for the main function. */
+  steps?: EventStep[];
+  /** The signature ritual scene plays right after this chapter. */
+  signature?: boolean;
 }
 
 export interface Portrait {
@@ -115,6 +140,12 @@ export interface WeddingConfig {
   invocation?: { line: string; sub?: string };
   /** Full-bleed photograph behind the hero. */
   heroImage: ImageAsset;
+  /** Footage behind the hero names. */
+  heroClip?: Clip;
+  /** Footage behind the invocation scene. */
+  preludeClip?: Clip;
+  /** Prelude text for weddings without a Sanskrit or Arabic invocation (a verse). */
+  prelude?: { line: Localized; sub?: Localized };
   city: Localized;
   /** Families section opening paragraph. */
   invitation: Localized;

@@ -29,6 +29,7 @@ export const wedding: WeddingConfig = {
 
   invocation: { line: "శ్రీరస్తు శుభమస్తు అవిఘ్నమస్తు" },
 
+  preludeClip: { src: "/clips/diyas.mp4", poster: "/clips/diyas.webp", focus: "50% 50%" },
   heroImage: {
     src: "/photos/silk.webp",
     alt: { en: "Red silk with a gold zari border", te: "బంగారు జరీ అంచు ఉన్న ఎర్రని పట్టు" },
@@ -73,12 +74,7 @@ export const wedding: WeddingConfig = {
   },
 
   portraits: [],
-  milestones: [
-    { year: "2022", text: { en: "Our families met at a cousin’s wedding in Vijayawada.", te: "విజయవాడలో ఒక బంధువుల పెళ్లిలో మా కుటుంబాలు కలిశాయి." } },
-    { year: "2024", text: { en: "Two years of long calls between Hyderabad and Bengaluru.", te: "హైదరాబాద్, బెంగళూరు మధ్య రెండేళ్ల సుదీర్ఘ ఫోన్ కాల్స్." } },
-    { year: "2026", text: { en: "The Nischitartham, with both families in one hall.", te: "రెండు కుటుంబాల సమక్షంలో నిశ్చితార్థం." } },
-    { year: "{wedding}", text: { en: "We get married in Hyderabad, and we want you there.", te: "హైదరాబాద్‌లో మా పెళ్లి. మీరు తప్పక రావాలి." } },
-  ],
+  milestones: [],
 
   events: [
     {
@@ -95,6 +91,9 @@ export const wedding: WeddingConfig = {
       dressCode: { en: "Turmeric yellow and leaf green", te: "పసుపు, ఆకుపచ్చ రంగులు" },
       swatch: "#E8B634",
       icon: "haldi",
+      what: { en: "Two days before the wedding the bride is anointed with turmeric (nalugu), given the mangala snanam, the auspicious bath, and blessed with aarti. From this moment she is the Pellikuthuru, the bride.", te: "పెళ్లికి రెండు రోజుల ముందు ఉదయం పెళ్లికూతురికి నలుగు పెట్టి, మంగళ స్నానం చేయించి, హారతి ఇస్తారు. ఆ క్షణం నుంచి ఆమె పెళ్లికూతురు." },
+      yourPart: { en: "Wear yellow or green. Everyone gets a turn with the turmeric.", te: "పసుపు లేదా ఆకుపచ్చ దుస్తులు వేసుకోండి. అందరూ పసుపు రాయవచ్చు." },
+      clip: { src: "/clips/flowers.mp4", poster: "/clips/flowers.webp", focus: "50% 50%" },
       note: {
         en: "Turmeric and the mangala snanam for the bride. The groom’s Pellikoduku is the same morning at the Vemuri home.",
         te: "పెళ్లికూతురికి పసుపు, మంగళ స్నానం. అదే ఉదయం వేమూరి వారి ఇంట్లో పెళ్లికొడుకు వేడుక.",
@@ -109,6 +108,9 @@ export const wedding: WeddingConfig = {
       venue: { name: { en: "The Lawns, Godavari Convention", te: "గోదావరి కన్వెన్షన్ లాన్స్" }, address: CONVENTION, mapsUrl: CONVENTION_MAPS },
       dressCode: { en: "Festive and ready to dance", te: "పండుగ దుస్తులు" },
       icon: "sangeet",
+      what: { en: "Music and a dance from each family, then dinner under the lights.", te: "రెండు కుటుంబాల నుంచి ఆటపాటలు, తర్వాత విందు." },
+      yourPart: { en: "If your family is performing, rehearsal is at 5 PM. Everyone else: just dance.", te: "మీ కుటుంబం ప్రదర్శన ఇస్తుంటే సాయంత్రం 5కి రిహార్సల్. మిగతావారు సంతోషంగా ఆడండి." },
+      clip: { src: "/clips/sparklers.mp4", poster: "/clips/sparklers.webp", focus: "50% 50%" },
       note: { en: "Music, a dance from each family, and dinner.", te: "రెండు కుటుంబాల ఆటపాటలు, విందు." },
     },
     {
@@ -126,6 +128,18 @@ export const wedding: WeddingConfig = {
       dressCode: { en: "Silks, and jasmine in your hair", te: "పట్టు వస్త్రాలు, తలలో మల్లెపూలు" },
       swatch: "#962B1C",
       icon: "wedding",
+      what: { en: "Under the pandiri the bride’s parents give her hand in Kanyadanam. At the muhurtham the curtain between the couple drops as they place jeelakarra bellam on each other’s heads. Then the three knots of the mangalsutram, the talambralu shower of turmeric rice, and seven steps together.", te: "పందిరి కింద కన్యాదానం. సుముహూర్తానికి తెర తొలగగానే వధూవరులు ఒకరి తలపై ఒకరు జీలకర్ర బెల్లం పెడతారు. తర్వాత మాంగల్యధారణ, మూడు ముళ్ళు, తలంబ్రాలు, సప్తపది." },
+      yourPart: { en: "Be seated by 10:15 AM for the muhurtham. Akshintalu, blessed rice, will be in your hands: shower it when the mangalsutram is tied. Lunch on banana leaves follows.", te: "ముహూర్తానికి ఉదయం 10:15 కల్లా కూర్చోండి. మాంగల్యధారణ సమయంలో మీ చేతిలోని అక్షింతలు వేయండి. తర్వాత అరిటాకు భోజనం." },
+      clip: { src: "/clips/rice.mp4", poster: "/clips/rice.webp", focus: "50% 50%" },
+      signature: true,
+      steps: [
+        { name: { en: "Kashi Yatra", te: "కాశీ యాత్ర" }, time: "08:30", what: { en: "The groom sets off for Kashi as a scholar; the bride’s brother brings him back to marry.", te: "పెళ్లికొడుకు కాశీకి బయలుదేరుతాడు, పెళ్లికూతురి అన్న ఆపి పెళ్లికి ఒప్పిస్తాడు." } },
+        { name: { en: "Kanyadanam", te: "కన్యాదానం" }, time: "09:30", what: { en: "Her parents wash the groom’s feet and give their daughter’s hand.", te: "తల్లిదండ్రులు వరుడి కాళ్ళు కడిగి కూతురి చేయి అప్పగిస్తారు." } },
+        { name: { en: "Jeelakarra Bellam", te: "జీలకర్ర బెల్లం" }, time: "10:42", what: { en: "The curtain drops at the muhurtham as cumin and jaggery are placed on each other’s heads.", te: "ముహూర్తానికి తెర తొలగి, ఒకరి తలపై ఒకరు జీలకర్ర బెల్లం పెడతారు." } },
+        { name: { en: "Mangalyadharana", te: "మాంగల్యధారణ" }, what: { en: "Three knots of the mangalsutram.", te: "మూడు ముళ్ళు." } },
+        { name: { en: "Talambralu", te: "తలంబ్రాలు" }, what: { en: "Turmeric rice and pearls poured over each other while each family cheers for its side.", te: "పసుపు బియ్యం, ముత్యాలు ఒకరిపై ఒకరు పోసుకుంటారు." } },
+        { name: { en: "Saptapadi and Arundhati", te: "సప్తపది, అరుంధతి" }, what: { en: "Seven steps together, then the couple are shown the Arundhati star.", te: "ఏడు అడుగులు, తర్వాత అరుంధతి నక్షత్ర దర్శనం." } },
+      ],
       note: {
         en: "Jeelakarra Bellam at the muhurtham, then talambralu, then lunch on banana leaves.",
         te: "ముహూర్తానికి జీలకర్ర బెల్లం, తర్వాత తలంబ్రాలు, అరిటాకులో భోజనం.",
@@ -147,6 +161,9 @@ export const wedding: WeddingConfig = {
       venue: { name: { en: "The Grand Hall, Godavari Convention", te: "గోదావరి కన్వెన్షన్ గ్రాండ్ హాల్" }, address: CONVENTION, mapsUrl: CONVENTION_MAPS },
       dressCode: { en: "Evening formal", te: "సాయంత్రపు వేడుక దుస్తులు" },
       icon: "reception",
+      what: { en: "The evening the couple meet everyone as husband and wife, with dinner in the Grand Hall.", te: "భార్యాభర్తలుగా వధూవరులు అందరినీ కలిసే సాయంత్రం, గ్రాండ్ హాల్‌లో విందు." },
+      yourPart: { en: "Join the line to bless the couple on stage, and stay for a photo.", te: "వేదికపై వధూవరులను ఆశీర్వదించి, ఫోటో దిగి వెళ్ళండి." },
+      clip: { src: "/clips/stars.mp4", poster: "/clips/stars.webp", focus: "50% 50%" },
     },
   ],
 

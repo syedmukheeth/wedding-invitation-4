@@ -29,6 +29,8 @@ export function Intro({ wedding: w, guestLine, onOpenStart, onBurst, onReveal, o
 
   preload("/photos/silk.avif", { as: "image", type: "image/avif", fetchPriority: "high" });
 
+  // contextSafe only wraps the handler; the refs are read when the gate is opened, not during render.
+  // eslint-disable-next-line react-hooks/refs
   const open = contextSafe(() => {
     const el = root.current;
     if (!el || opening.current) return;
@@ -58,7 +60,7 @@ export function Intro({ wedding: w, guestLine, onOpenStart, onBurst, onReveal, o
       <div className="thera absolute inset-0" aria-hidden>
         <div className="thera-shade absolute inset-0" />
       </div>
-      <button type="button" onClick={open} className="absolute inset-0 grid place-items-center px-7 text-center" aria-label={`${t("openInvite")}: ${names}`}>
+      <button type="button" onClick={open} className="gate-hit absolute inset-0 grid place-items-center px-7 text-center" aria-label={`${t("openInvite")}: ${names}`}>
         <span className="gate-ui block">
           <span lang="te" className="block font-local text-[clamp(30px,8vw,40px)] text-[#fbe9c6]">
             శుభలేఖ

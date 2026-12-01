@@ -4,12 +4,14 @@ import { useRef } from "react";
 import { Divider } from "@/theme";
 import { useReveals } from "../../hooks/useReveals";
 import { useLang } from "../../lib/i18n";
+import { callName, fill, useVisitor } from "../../lib/visitor";
 import type { ResolvedWedding } from "../../types";
 import { SectionHeading } from "../SectionHeading";
 
 export function Families({ wedding: w }: { wedding: ResolvedWedding }) {
   const root = useRef<HTMLElement>(null);
   const { t, pick } = useLang();
+  const call = callName(useVisitor());
   useReveals(root);
 
   return (
@@ -46,6 +48,12 @@ export function Families({ wedding: w }: { wedding: ResolvedWedding }) {
       {w.kidsLine ? (
         <p data-reveal className="mx-auto mt-10 max-w-md text-[18px] italic text-ink-2">
           {pick(w.kidsLine)}
+        </p>
+      ) : null}
+
+      {call ? (
+        <p data-reveal className="mx-auto mt-14 max-w-[30ch] pb-1 font-display text-[clamp(28px,6.5vw,40px)] italic leading-[1.25] text-gold-2">
+          {fill(t("presenceCall"), { call })}
         </p>
       ) : null}
     </section>

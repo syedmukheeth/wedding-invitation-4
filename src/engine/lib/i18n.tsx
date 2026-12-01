@@ -27,6 +27,8 @@ export function LangProvider({ languages, children }: { languages: Lang[]; child
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY) as Lang | null;
+      // Runs once after hydration; the server cannot know the stored choice.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (saved && languages.includes(saved)) setLangState(saved);
     } catch {
       /* storage blocked: keep default */

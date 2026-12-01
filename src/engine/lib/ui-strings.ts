@@ -2,7 +2,7 @@ import type { Localized } from "../types";
 
 /** Interface strings in all supported languages. Hindi, Telugu and Urdu need a native proofread before client delivery. */
 export const UI = {
-  tapToOpen: { en: "Tap to open", hi: "खोलने के लिए छुएँ", te: "తెరవడానికి తాకండి", ur: "کھولنے کے لیے چھوئیں" },
+  tapToOpen: { en: "Scroll or tap to open", hi: "खोलने के लिए स्क्रॉल करें या छुएँ", te: "తెరవడానికి స్క్రోల్ చేయండి లేదా తాకండి", ur: "کھولنے کے لیے اسکرول کریں یا چھوئیں" },
   openInvite: { en: "Open the invitation", hi: "निमंत्रण खोलें", te: "ఆహ్వానాన్ని తెరవండి", ur: "دعوت نامہ کھولیں" },
   invitedTo: {
     en: "You are invited to the wedding of",
@@ -32,14 +32,10 @@ export const UI = {
     ur: "نمونہ دعوت نامہ۔ نام، تصاویر اور مقامات صرف مثال کے لیے ہیں۔",
   },
   families: { en: "Our families", hi: "परिवार", te: "కుటుంబాలు", ur: "خاندان" },
-  theCouple: { en: "The bride and groom", hi: "वर और वधू", te: "వధూవరులు", ur: "دولہا اور دلہن" },
-  howItBegan: { en: "How it began", hi: "कैसे शुरू हुआ", te: "ఎలా మొదలైంది", ur: "کیسے شروع ہوا" },
   celebrations: { en: "The celebrations", hi: "शुभ समारोह", te: "వేడుకలు", ur: "تقریبات" },
   addToCalendar: { en: "Add to calendar", hi: "कैलेंडर में जोड़ें", te: "క్యాలెండర్‌లో చేర్చండి", ur: "کیلنڈر میں شامل کریں" },
   directions: { en: "Directions", hi: "रास्ता देखें", te: "దారి చూపించు", ur: "راستہ دیکھیں" },
   dressCode: { en: "Dress code", hi: "परिधान", te: "దుస్తులు", ur: "لباس" },
-  gallery: { en: "Moments", hi: "यादें", te: "జ్ఞాపకాలు", ur: "یادیں" },
-  galleryHint: { en: "Tap a photo to see it full size.", hi: "पूरा चित्र देखने के लिए छुएँ।", te: "పూర్తి ఫోటో చూడటానికి తాకండి.", ur: "پوری تصویر دیکھنے کے لیے چھوئیں۔" },
   plan: { en: "Plan your visit", hi: "यात्रा की जानकारी", te: "ప్రయాణ సమాచారం", ur: "سفر کی معلومات" },
   rsvpTitle: { en: "Will you join us?", hi: "क्या आप पधारेंगे?", te: "మీరు విచ్చేస్తారా?", ur: "کیا آپ تشریف لائیں گے؟" },
   rsvpBy: { en: "Kindly reply by", hi: "कृपया इस तिथि तक उत्तर दें:", te: "దయచేసి ఈ తేదీలోపు తెలియజేయండి:", ur: "براہِ کرم اس تاریخ تک جواب دیں:" },
@@ -64,6 +60,30 @@ export const UI = {
   close: { en: "Close", hi: "बंद करें", te: "మూసివేయి", ur: "بند کریں" },
   previous: { en: "Previous", hi: "पिछला", te: "మునుపటి", ur: "پچھلا" },
   next: { en: "Next", hi: "अगला", te: "తరువాత", ur: "اگلا" },
+  whatHappens: { en: "What happens", hi: "क्या होता है", te: "ఏమి జరుగుతుంది", ur: "کیا ہوتا ہے" },
+  yourPart: { en: "Your part", hi: "आपकी भूमिका", te: "మీ పాత్ర", ur: "آپ کا حصہ" },
+  day: { en: "Day {n}", hi: "दिन {n}", te: "{n}వ రోజు", ur: "دن {n}" },
+  theWedding: { en: "The wedding, day by day", hi: "विवाह, दिन ब दिन", te: "రోజు రోజుకూ వివాహ వేడుకలు", ur: "شادی، دن بہ دن" },
+  ceremonyOrder: { en: "How the evening unfolds", hi: "समारोह का क्रम", te: "వేడుక క్రమం", ur: "تقریب کی ترتیب" },
+  youAreInvited: { en: "you are invited", hi: "आप सादर आमंत्रित हैं", te: "మీకు సాదర ఆహ్వానం", ur: "آپ مدعو ہیں" },
+  andFamily: { en: "{name} and family", hi: "{name} सपरिवार", te: "{name} సకుటుంబంగా", ur: "{name} مع اہلِ خانہ" },
+  seatsKept: {
+    en: "We have kept {seats} seats for you.",
+    hi: "आपके लिए {seats} स्थान रखे गए हैं।",
+    te: "మీ కోసం {seats} సీట్లు ఉంచాము.",
+    ur: "آپ کے لیے {seats} نشستیں رکھی گئی ہیں۔",
+  },
+  seatKept: { en: "We have kept a seat for you.", hi: "आपके लिए स्थान रखा गया है।", te: "మీ కోసం ఒక సీటు ఉంచాము.", ur: "آپ کے لیے نشست رکھی گئی ہے۔" },
+  presenceCall: {
+    en: "{call}, the wedding is not complete without you.",
+    hi: "{call}, आपके बिना यह विवाह अधूरा है।",
+    te: "{call}, మీరు లేకుండా ఈ పెళ్లి పూర్తి కాదు.",
+    ur: "{call}، آپ کے بغیر یہ شادی ادھوری ہے۔",
+  },
+  daysToGo: { en: "Until the wedding", hi: "विवाह में शेष", te: "పెళ్లికి ఇంకా", ur: "شادی میں باقی" },
+  time: { en: "Time", hi: "समय", te: "సమయం", ur: "وقت" },
+  venue: { en: "Venue", hi: "स्थान", te: "వేదిక", ur: "مقام" },
+  yourClock: { en: "{time} where you are", hi: "आपके यहाँ {time}", te: "మీ దగ్గర {time}", ur: "آپ کے ہاں {time}" },
   craftedBy: { en: "Invitation by", hi: "निमंत्रण रचना", te: "ఆహ్వాన రూపకల్పన", ur: "دعوت نامہ" },
 } satisfies Record<string, Localized>;
 

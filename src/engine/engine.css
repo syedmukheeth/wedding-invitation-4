@@ -574,10 +574,11 @@ html.scroll-locked body {
 
 /* ---------- Studio band (identical on every design and the showcase) ---------- */
 
+/* White page, sindoor red accent, wine-black ink: the showcase palette. */
 .studio {
-  background: #11100e;
-  border-top: 1px solid rgb(243 236 224 / 0.14);
-  color: #cfc7b8;
+  background: #fdfcfb;
+  border-top: 1px solid rgb(58 20 26 / 0.13);
+  color: #5c4448;
   font-family: var(--font-hanken), system-ui, sans-serif;
   padding: 3rem 1.5rem calc(5.5rem + env(safe-area-inset-bottom));
 }
@@ -585,8 +586,8 @@ html.scroll-locked body {
   max-width: 1200px;
   margin: 0 auto;
 }
-.studio-gold {
-  color: #c9a24b;
+.studio-accent {
+  color: #b5172b;
 }
 .studio-mark {
   display: inline-flex;
@@ -595,11 +596,11 @@ html.scroll-locked body {
   font-family: var(--font-newsreader), Georgia, serif;
   font-size: 24px;
   letter-spacing: -0.01em;
-  color: #f2ece0;
+  color: #2a1418;
 }
 .studio-tag {
   margin-top: 0.5rem;
-  color: #a39b8f;
+  color: #7d6668;
   font-size: 15px;
 }
 .studio-line {
@@ -607,12 +608,13 @@ html.scroll-locked body {
   font-size: 15px;
 }
 .studio-line a {
-  color: #e0bf72;
+  color: #b5172b;
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 .studio-copy {
   margin-top: 1.5rem;
   font-size: 13px;
-  color: #a39b8f;
+  color: #7d6668;
 }

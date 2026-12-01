@@ -171,7 +171,7 @@ export function Rsvp({ wedding: w, events: list }: { wedding: ResolvedWedding; e
               {status === "sending" ? t("sending") : t("send")}
             </button>
             {status === "error" ? (
-              <p className="text-center text-[15px] text-[#f2a3a3]" role="alert">
+              <p className="text-center text-[15px] font-medium text-gold" role="alert">
                 {t("error")}
               </p>
             ) : null}

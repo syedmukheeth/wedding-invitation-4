@@ -1,0 +1,845 @@
+/*
+ * The story invite: shared layout, motion and type. Colours and fonts come from the design's
+ * site.css (--s-* variables). Shared by every design: keep identical across sites.
+ * Motion: each frame's entrance plays once when it appears; no loops; still mode shows it at rest.
+ */
+.invite {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--s-bg);
+  color: var(--s-ink);
+  font-family: var(--s-display);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.invite.elder {
+  font-size: 20px;
+}
+/* Film grain: one static texture over everything. */
+.invite::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.invite :lang(hi),
+.invite :lang(te),
+.invite :lang(ur) {
+  font-style: normal;
+}
+.invite em {
+  font-style: italic;
+  color: var(--s-accent);
+}
+
+/* ---------- Opening (the reveal) ---------- */
+.opening {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--s-opening-bg, var(--s-bg));
+}
+.reveal {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 28px;
+  width: min(92vw, 440px);
+  touch-action: none;
+}
+.reveal-handle {
+  position: absolute;
+  z-index: 4;
+  touch-action: none;
+  cursor: grab;
+}
+.reveal-handle:active {
+  cursor: grabbing;
+}
+.reveal-hint {
+  font-family: var(--s-caps);
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--s-ink-2);
+  opacity: calc(1 - var(--p) * 3);
+  animation: rise 1s 1.2s ease both;
+}
+.reveal[data-done] {
+  animation: reveal-out 0.5s 0.4s ease forwards;
+}
+@keyframes reveal-out {
+  to {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+/* ---------- Story player ---------- */
+.story {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.backdrop {
+  display: none;
+}
+.phone {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--s-bg);
+}
+.bars {
+  position: absolute;
+  top: calc(10px + env(safe-area-inset-top));
+  inset-inline: 10px;
+  z-index: 6;
+  display: flex;
+  gap: 3px;
+  pointer-events: none;
+}
+.bars span {
+  flex: 1;
+  height: 2.5px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.3);
+}
+.bars span.done {
+  background: rgb(255 255 255 / 0.92);
+}
+.bars i {
+  display: block;
+  height: 100%;
+  background: #fff;
+  transform-origin: left;
+  animation-name: bar;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+[dir="rtl"] .bars i {
+  transform-origin: right;
+}
+@keyframes bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.top {
+  position: absolute;
+  top: calc(20px + env(safe-area-inset-top));
+  inset-inline: 14px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mono {
+  font-size: 18px;
+  font-style: italic;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.5);
+}
+.tools {
+  display: flex;
+  gap: 6px;
+}
+.tools button {
+  min-width: 40px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.3);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 13px;
+}
+.tools button[aria-pressed="true"] {
+  border-color: var(--s-accent);
+  color: var(--s-accent);
+}
+.tools .aa {
+  font-family: var(--s-caps);
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  animation: frame-in 0.45s ease both;
+}
+.frame input,
+.frame textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+@keyframes frame-in {
+  from {
+    opacity: 0;
+  }
+}
+.frame-bg {
+  position: absolute;
+  inset: 0;
+}
+.frame-bg img {
+  object-fit: cover;
+  animation: push-in 12s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+@keyframes push-in {
+  from {
+    transform: scale(1.12);
+  }
+}
+.tone-photo .frame-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgb(0 0 0 / 0.55), transparent 18%, transparent 32%, rgb(0 0 0 / 0.72) 58%, rgb(0 0 0 / 0.92)),
+    var(--s-grade, transparent);
+}
+.tone-dark {
+  background: var(--s-dark-bg, var(--s-bg));
+}
+.tone-paper {
+  background: var(--s-paper);
+  color: var(--s-paper-ink);
+  --s-ink: var(--s-paper-ink);
+  --s-ink-2: var(--s-paper-ink-2);
+  --s-accent: var(--s-paper-accent);
+  --s-accent-2: var(--s-paper-accent);
+}
+.frame-body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: calc(76px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.fr-centre {
+  margin-block: auto;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.fr-bottom {
+  margin-top: auto;
+  display: grid;
+  gap: 10px;
+}
+.fr-mid {
+  justify-items: center;
+  text-align: center;
+}
+.preload {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.next-cta {
+  position: absolute;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  inset-inline-end: 16px;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid color-mix(in srgb, var(--s-accent) 70%, transparent);
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.35);
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+}
+.side {
+  display: none;
+}
+
+/* PC and tablet: stories in a phone-shaped frame over a blurred copy of the picture. */
+@media (min-width: 768px) {
+  .backdrop {
+    display: block;
+    position: absolute;
+    inset: -60px;
+    filter: blur(40px) brightness(0.42) saturate(1.1);
+  }
+  .backdrop img {
+    object-fit: cover;
+  }
+  .phone {
+    width: auto;
+    height: min(calc(100svh - 40px), 920px);
+    aspect-ratio: 9 / 16;
+    border-radius: 22px;
+    box-shadow: 0 30px 90px rgb(0 0 0 / 0.55);
+  }
+  .side {
+    position: absolute;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-top: -26px;
+    border: 1px solid rgb(255 255 255 / 0.3);
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.3);
+    color: #fff;
+    font-size: 28px;
+  }
+  .side:disabled {
+    opacity: 0.25;
+  }
+  .side-back {
+    left: calc(50% - min(calc(100svh - 40px), 920px) * 9 / 32 - 84px);
+  }
+  .side-next {
+    right: calc(50% - min(calc(100svh - 40px), 920px) * 9 / 32 - 84px);
+  }
+}
+
+/* ---------- Entrances ---------- */
+.cue {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 160ms + 200ms);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+/* Handwriting: the line is written in, left to right (right to left for Urdu). */
+.write {
+  animation: write 2.6s cubic-bezier(0.45, 0.05, 0.35, 1) both;
+  animation-delay: calc(var(--i, 0) * 160ms + 300ms);
+}
+@keyframes write {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+[dir="rtl"] .write {
+  animation-name: write-rtl;
+}
+@keyframes write-rtl {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.invite.still *,
+.invite.still *::before,
+.invite.still *::after {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  transition: none !important;
+}
+.invite.still .bars i {
+  display: none;
+}
+
+/* ---------- Type ---------- */
+.hand {
+  font-family: var(--s-hand);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.hand-xl {
+  font-size: clamp(36px, 10vw, 52px);
+}
+.hand-l {
+  font-size: clamp(22px, 6vw, 28px);
+}
+.hand-m {
+  font-size: 26px;
+  color: var(--s-ink);
+}
+.caps {
+  font-family: var(--s-caps);
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--s-ink-2);
+}
+.line {
+  font-size: 1.05em;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.small {
+  font-size: 0.82em;
+  line-height: 1.55;
+  color: var(--s-ink-2);
+}
+.muted {
+  opacity: 0.75;
+}
+.personal {
+  font-size: 1.2em;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--s-accent-2, var(--s-accent));
+  text-wrap: balance;
+}
+.title {
+  font-size: clamp(28px, 7.5vw, 40px);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.display {
+  font-family: var(--s-caps);
+  font-size: clamp(38px, 11vw, 60px);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.05;
+}
+.mantra {
+  font-family: var(--s-local);
+  font-size: 22px;
+  color: var(--s-accent);
+}
+.shloka {
+  max-width: 22em;
+  font-family: var(--s-local);
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--s-ink-2);
+}
+.names-s {
+  font-size: 34px;
+  font-style: italic;
+  font-weight: 600;
+}
+.year {
+  font-size: clamp(64px, 20vw, 96px);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 0.9;
+  color: var(--s-accent);
+}
+.story-line {
+  font-size: clamp(24px, 6.6vw, 30px);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.role {
+  font-size: clamp(30px, 8.5vw, 42px);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--s-accent-2, var(--s-accent));
+  text-wrap: balance;
+}
+.closing {
+  font-size: 1.7em;
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--s-accent);
+}
+.credit-name {
+  font-size: 1.4em;
+  font-style: italic;
+  line-height: 1.25;
+}
+.titles {
+  gap: 16px;
+}
+.made {
+  margin-top: 8px;
+}
+
+/* Old photographs: white border, a slight tilt, a soft shadow. */
+.print {
+  margin: 0;
+  padding: 10px 10px 26px;
+  background: #f7f1e4;
+  box-shadow: 0 14px 34px rgb(0 0 0 / 0.35);
+  transform: rotate(var(--r, 0deg));
+}
+.print img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  filter: sepia(0.55) contrast(0.95) brightness(1.02) saturate(0.8);
+}
+.print-tilt {
+  --r: -3deg;
+  width: min(66%, 280px);
+  justify-self: center;
+  margin-bottom: 14px;
+}
+.album {
+  position: relative;
+  height: min(44svh, 340px);
+  margin-bottom: 8px;
+}
+.album .print {
+  position: absolute;
+  width: 62%;
+  left: 19%;
+  top: 0;
+}
+.album .print:nth-child(1) {
+  left: 4%;
+  top: 6%;
+}
+.album .print:nth-child(2) {
+  left: 34%;
+  top: 0;
+}
+.album .print:nth-child(3) {
+  left: 18%;
+  top: 30%;
+}
+
+/* The wax.role-seal behind a role title. */
+.role-seal {
+  display: grid;
+  place-items: center;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, color-mix(in srgb, var(--s-accent) 80%, #fff 20%), var(--s-accent) 55%, color-mix(in srgb, var(--s-accent) 60%, #000 40%));
+  box-shadow:
+    inset 0 0 0 6px color-mix(in srgb, var(--s-accent) 70%, #000 30%),
+    inset 0 0 0 8px color-mix(in srgb, var(--s-accent) 60%, #fff 40%),
+    0 10px 26px rgb(0 0 0 / 0.45);
+  color: color-mix(in srgb, var(--s-accent) 40%, #000 60%);
+  font-size: 40px;
+  font-style: italic;
+  font-weight: 600;
+  animation-name: stamp !important;
+  animation-duration: 0.7s !important;
+}
+.role-seal em {
+  font-size: 0.6em;
+  color: inherit;
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.6) rotate(-12deg);
+  }
+  70% {
+    transform: scale(0.96) rotate(2deg);
+  }
+}
+
+/* A function. */
+.ev-name {
+  font-size: clamp(48px, 14vw, 72px);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 0.95;
+}
+.invite:is([data-lang="hi"], [data-lang="te"], [data-lang="ur"]) :is(.ev-name, .year, .role, .story-line, .title, .closing, .credit-name, .names-s) {
+  font-family: var(--s-local);
+  font-weight: 400;
+}
+.invite:is([data-lang="hi"], [data-lang="te"], [data-lang="ur"]) .ev-name {
+  font-size: clamp(42px, 12vw, 62px);
+  line-height: 1.25;
+}
+.ev-alt {
+  font-family: var(--s-local);
+  font-size: 20px;
+  color: var(--s-accent);
+}
+.ev-when {
+  margin-top: 4px;
+  line-height: 1.45;
+}
+.ev-high {
+  color: var(--s-accent);
+}
+.ev-dress {
+  font-size: 0.86em;
+  color: var(--s-ink-2);
+}
+.swatch {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-inline-end: 8px;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.5);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+.actions.centre {
+  justify-content: center;
+}
+.actions a,
+.actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 1px solid color-mix(in srgb, var(--s-accent) 70%, transparent);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.25);
+  color: var(--s-ink);
+  font-size: 15px;
+}
+.actions .primary {
+  border-color: var(--s-accent);
+  background: var(--s-accent);
+  color: var(--s-on-accent);
+  font-weight: 600;
+}
+.actions button:disabled {
+  opacity: 0.45;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #c0392b;
+}
+.rec .dot {
+  animation: none;
+  outline: 3px solid rgb(192 57 43 / 0.35);
+}
+
+/* Your seat. */
+.fr-form {
+  width: 100%;
+}
+.reply {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  text-align: start;
+}
+.reply-field {
+  display: grid;
+  gap: 6px;
+  font-size: 0.86em;
+  color: var(--s-ink-2);
+}
+.reply-field input,
+.blessing textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.07);
+  color: var(--s-ink);
+  font: inherit;
+  font-size: 17px;
+}
+.yesno {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.yesno button,
+.which label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 8px 12px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 14px;
+  color: var(--s-ink);
+  font-size: 0.92em;
+  line-height: 1.3;
+  text-align: center;
+}
+.yesno button[aria-checked="true"],
+.which label.on {
+  border-color: var(--s-accent);
+  background: color-mix(in srgb, var(--s-accent) 20%, transparent);
+}
+.count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.92em;
+}
+.seat-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.seat-stepper button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 50%;
+  color: var(--s-ink);
+  font-size: 20px;
+}
+.seat-stepper output {
+  min-width: 2ch;
+  font-size: 1.3em;
+  text-align: center;
+}
+.which {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border: 0;
+}
+.which legend {
+  margin-bottom: 8px;
+  font-size: 0.86em;
+  color: var(--s-ink-2);
+}
+.which label {
+  min-height: 42px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.which input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.send {
+  min-height: 54px;
+  border-radius: 999px;
+  background: var(--s-accent);
+  color: var(--s-on-accent);
+  font-family: var(--s-caps);
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.send:disabled {
+  opacity: 0.45;
+}
+.done {
+  font-size: 1.3em;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--s-accent);
+  text-align: center;
+}
+
+/* Your card. */
+.card-preview {
+  width: auto;
+  height: min(52svh, 460px);
+  aspect-ratio: 9 / 16;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.5);
+  background: rgb(255 255 255 / 0.05);
+}
+.card-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.card-wait {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Blessing and voice. */
+.blessing {
+  display: grid;
+  gap: 12px;
+}
+.blessing audio {
+  width: 100%;
+}
+.voice .wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 36px;
+}
+.voice .wave i {
+  flex: 1;
+  border-radius: 2px;
+  background: var(--s-accent);
+  opacity: 0.35;
+}
+
+/* Indic and Urdu scripts: no tracking or capitals (spacing breaks conjuncts and joins). */
+.invite:is([data-lang="hi"], [data-lang="te"], [data-lang="ur"]) :is(.caps, .send, .display, .reveal-hint) {
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+/* Paper frames: the bars and the top row turn to ink. */
+.phone[data-tone="paper"] .bars span {
+  background: rgb(0 0 0 / 0.14);
+}
+.phone[data-tone="paper"] .bars span.done,
+.phone[data-tone="paper"] .bars i {
+  background: var(--s-paper-ink);
+}
+.phone[data-tone="paper"] .mono {
+  color: var(--s-paper-ink);
+  text-shadow: none;
+}
+.phone[data-tone="paper"] .tools button {
+  border-color: rgb(0 0 0 / 0.2);
+  background: rgb(255 255 255 / 0.4);
+  color: var(--s-paper-ink);
+}
+.phone[data-tone="paper"] .next-cta {
+  background: rgb(255 255 255 / 0.5);
+  color: var(--s-paper-ink);
+}
+
+/* Photo frames always carry light type over the scrim, whatever the design's ground. */
+.tone-photo {
+  --s-ink: var(--s-photo-ink, #fff);
+  --s-ink-2: var(--s-photo-ink-2, rgb(255 255 255 / 0.82));
+  color: var(--s-ink);
+}
+/* Urdu: Nastaliq needs taller lines. */
+.invite[data-lang="ur"] {
+  line-height: 1.9;
+}
+.invite[data-lang="ur"] :is(.hand, .story-line, .title, .role, .personal) {
+  line-height: 1.9;
+}

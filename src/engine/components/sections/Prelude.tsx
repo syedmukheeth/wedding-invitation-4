@@ -39,7 +39,7 @@ export function Prelude({ wedding: w }: { wedding: ResolvedWedding }) {
         <ScrollClip clip={w.preludeClip} />
         <div className="prelude-shade absolute inset-0" aria-hidden />
         <div className="relative max-w-3xl">
-          <p className={`prelude-line pb-2 text-gold-2 ${local ? "font-local text-[clamp(30px,8vw,64px)] leading-[1.35]" : "font-display text-[clamp(30px,7vw,58px)] italic leading-[1.2]"}`}>
+          <p className={`prelude-line pb-2 text-gold-2 ${local ? "font-local text-[clamp(30px,8vw,64px)] leading-[1.35]" : "display text-[clamp(30px,7vw,58px)] leading-[1.2]"}`}>
             {line}
           </p>
           {sub ? (

@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Anek_Telugu, Hanken_Grotesk, Newsreader, Ramaraja } from "next/font/google";
+import { Anek_Telugu, Gloock, Hanken_Grotesk, Newsreader, Tenali_Ramakrishna } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 
-// Ramaraja: Telugu and Latin display (names, headings). Anek Telugu: reading text in both scripts.
-const ramaraja = Ramaraja({ weight: "400", subsets: ["latin", "telugu"], variable: "--font-ramaraja", display: "swap" });
+// Gloock: Latin display, a heavy high-contrast serif that reads like a letterpress card.
+// Tenali Ramakrishna: Telugu display, bold poster strokes. Anek Telugu: reading text in both scripts.
+const gloock = Gloock({ weight: "400", subsets: ["latin"], variable: "--font-gloock", display: "swap" });
+const tenali = Tenali_Ramakrishna({ weight: "400", subsets: ["latin", "telugu"], variable: "--font-tenali", display: "swap" });
 const anek = Anek_Telugu({ subsets: ["latin", "telugu"], variable: "--font-anek", display: "swap" });
 
 // The studio band (same on every design and the showcase).
@@ -24,13 +26,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#7a1d14",
+  themeColor: "#8e1a14",
   viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" className={`${ramaraja.variable} ${anek.variable} ${newsreader.variable} ${hanken.variable} scroll-locked`}>
+    <html lang="en" className={`${gloock.variable} ${tenali.variable} ${anek.variable} ${newsreader.variable} ${hanken.variable} scroll-locked`}>
       <body>
         {children}
       </body>

@@ -91,15 +91,15 @@ export function SignatureScene({ wedding: w }: { wedding: ResolvedWedding }) {
         <div className="tb-shade absolute inset-0" aria-hidden />
 
         <div className="relative z-10">
-          <p className="text-[16px] text-[#f1dcbd]">{L("The sumuhurtham", "సుముహూర్తం")}</p>
-          <h2 id="muhurtham-title" className="mt-1 font-display text-[clamp(40px,10vw,64px)] leading-[1.2] text-[#fff6e4]">
+          <p className="text-[16px] text-jasmine-2">{L("The sumuhurtham", "సుముహూర్తం")}</p>
+          <h2 id="muhurtham-title" className="mt-1 font-display text-[clamp(40px,10vw,64px)] leading-[1.2] text-jasmine">
             {main?.highlight ? formatTime(main.highlight.time, lang) : L("The muhurtham", "ముహూర్తం")}
           </h2>
         </div>
 
-        <div className="tb-copy relative z-10 mt-8 w-full max-w-md text-[#fff6e4]">
+        <div className="tb-copy relative z-10 mt-8 w-full max-w-md text-jasmine">
           <div className="tb-beat">
-            <p lang="te" className="font-local text-[clamp(30px,8vw,40px)] text-[#fbe9c6]">
+            <p lang="te" className="font-local text-[clamp(30px,8vw,40px)] text-jasmine-2">
               జీలకర్ర బెల్లం
             </p>
             <p className="mt-2 text-[18px] leading-relaxed">
@@ -110,18 +110,18 @@ export function SignatureScene({ wedding: w }: { wedding: ResolvedWedding }) {
             </p>
           </div>
           <div className="tb-beat">
-            <p lang="te" className="font-local text-[clamp(30px,8vw,40px)] text-[#fbe9c6]">
+            <p lang="te" className="font-local text-[clamp(30px,8vw,40px)] text-jasmine-2">
               మాంగల్య ధారణ
             </p>
             <svg viewBox="0 0 420 110" className="mx-auto mt-1 w-full max-w-sm" aria-hidden>
-              <path className="thread" d={THREAD} fill="none" stroke="#e8b634" strokeWidth="3" strokeLinecap="round" />
+              <path className="thread" d={THREAD} fill="none" stroke="var(--turmeric)" strokeWidth="3" strokeLinecap="round" />
             </svg>
             <p className="mt-1 text-[18px] leading-relaxed">
               {L("The groom ties the mangalsutram with three knots.", "వరుడు మూడు ముళ్ళతో మంగళసూత్రం కడతాడు.")}
             </p>
           </div>
           <div className="tb-beat">
-            <p lang="te" className="font-local text-[clamp(30px,8vw,40px)] text-[#fbe9c6]">
+            <p lang="te" className="font-local text-[clamp(30px,8vw,40px)] text-jasmine-2">
               తలంబ్రాలు
             </p>
             <p className="mt-2 text-[18px] leading-relaxed">

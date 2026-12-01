@@ -8,7 +8,7 @@ import { gsap, MOTION, useGSAP } from "@/engine/lib/gsap";
 import { useLang } from "@/engine/lib/i18n";
 import { Divider, Muggu } from "./ornaments";
 
-/** Paper and kumkum: the muggu draws itself behind the couple's names; the sumuhurtham leads. */
+/** A printed subhalekha: a Kanjeevaram temple border, the muggu drawing itself behind the names in kumkum. */
 export function Hero({ wedding: w, guestLine, revealed }: HeroProps) {
   const root = useRef<HTMLElement>(null);
   const { t, pick, lang } = useLang();
@@ -48,10 +48,12 @@ export function Hero({ wedding: w, guestLine, revealed }: HeroProps) {
       <div className="paper-world absolute inset-0 -z-20" aria-hidden />
       <div className="pasupu -bottom-[60px] -left-[70px] -z-10" aria-hidden />
       <div className="pasupu -bottom-[80px] -right-[60px] -z-10 rotate-[130deg]" aria-hidden />
-      <Divider className="pointer-events-none absolute left-1/2 top-0 w-[min(150vw,860px)] -translate-x-1/2 text-olive" />
+      <div className="temple-border pointer-events-none absolute inset-x-0 top-0" aria-hidden />
+      <div className="temple-border temple-border-flip pointer-events-none absolute inset-x-0 bottom-0" aria-hidden />
+      <Divider className="pointer-events-none absolute left-1/2 top-[14px] w-[min(150vw,860px)] -translate-x-1/2 text-ink" />
 
       {w.sample ? (
-        <span data-hero="c" className="sample-badge absolute end-4 top-[calc(min(150vw,860px)/8+12px)]">
+        <span data-hero="c" className="sample-badge absolute end-4 top-[calc(min(150vw,860px)/8+26px)]">
           {t("sample")}
         </span>
       ) : null}
@@ -64,18 +66,18 @@ export function Hero({ wedding: w, guestLine, revealed }: HeroProps) {
 
       <div className="relative my-10 grid place-items-center">
         <div data-hero="muggu" className="pointer-events-none absolute left-1/2 top-1/2 -z-10 w-[min(100vw,560px)] -translate-x-1/2 -translate-y-1/2">
-          <Muggu className="muggu w-full text-gold/35" />
+          <Muggu className="muggu w-full text-gold/25" />
         </div>
         <h1 data-hero="b" className="font-display leading-[1.3] text-ink">
           <span className="block text-[clamp(16px,4vw,19px)] text-ink-2">{lang === "te" ? "చి." : "Chi."}</span>
-          <span className="block text-[clamp(52px,14vw,104px)]">{pick(w.couple.a.short)}</span>
-          <span className="my-2 flex justify-center text-gold" aria-hidden>
+          <span className="foil block text-[clamp(52px,14vw,104px)]">{pick(w.couple.a.short)}</span>
+          <span className="my-2 flex justify-center text-ink" aria-hidden>
             <svg viewBox="0 0 10 10" className="h-3.5 w-3.5">
               <path d="M5 0 6.2 3.8 10 5 6.2 6.2 5 10 3.8 6.2 0 5 3.8 3.8Z" fill="currentColor" />
             </svg>
           </span>
           <span className="block text-[clamp(16px,4vw,19px)] text-ink-2">{lang === "te" ? "చి. ల. సౌ." : "Chi. La. Sau."}</span>
-          <span className="block text-[clamp(52px,14vw,104px)]">{pick(w.couple.b.short)}</span>
+          <span className="foil block text-[clamp(52px,14vw,104px)]">{pick(w.couple.b.short)}</span>
         </h1>
       </div>
 

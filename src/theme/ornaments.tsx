@@ -1,8 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { EventIconName, InfoIconName } from "@/engine/types";
 
-/** Temple arch (mandapam) in a 0 to 100 box. Same outline as the --arch-mask in globals.css. */
-export const ARCH_D = "M0 100 L0 40 C0 20 20 8 44 5 L50 0 L56 5 C80 8 100 20 100 40 L100 100 Z";
+/** Gopuram silhouette in a 0 to 100 box: stepped tiers to a kalasam point. Same outline as the --arch-mask in globals.css. */
+export const ARCH_D =
+  "M0 100 L0 34 L8 34 L8 26 L16 26 L16 18 L26 18 L26 11 L38 11 L38 5 L46 5 L50 0 L54 5 L62 5 L62 11 L74 11 L74 18 L84 18 L84 26 L92 26 L92 34 L100 34 L100 100 Z";
 
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 
@@ -16,7 +17,7 @@ export function ArchFrame({ className }: Svg) {
   );
 }
 
-/** A short strand of mango leaves, the thoranam over every Telugu doorway. */
+/** A short strand of mango leaves, the thoranam over every Telugu doorway, printed in kumkum like the card. */
 export function Divider({ className }: Svg) {
   return (
     <svg className={className} viewBox="0 0 240 30" fill="none" aria-hidden>
@@ -25,8 +26,8 @@ export function Divider({ className }: Svg) {
         const x = 24 + i * 24;
         const t = x / 240;
         const y = 6 + 32 * t * (1 - t);
-        // Leaves are always mango green; the thread takes the caller's colour.
-        return <path key={i} d={`M${x} ${y.toFixed(1)}c4 5 4 12 0 18c-4-6-4-13 0-18Z`} style={{ fill: "var(--color-olive)" }} fillOpacity={i % 2 ? 0.6 : 0.9} />;
+        // Leaves are always solid kumkum; the thread takes the caller's colour.
+        return <path key={i} d={`M${x} ${y.toFixed(1)}c4 5 4 12 0 18c-4-6-4-13 0-18Z`} style={{ fill: "var(--color-gold)" }} fillOpacity={i % 2 ? 0.75 : 1} />;
       })}
     </svg>
   );

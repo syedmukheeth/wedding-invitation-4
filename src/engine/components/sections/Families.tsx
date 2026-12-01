@@ -22,7 +22,7 @@ export function Families({ wedding: w }: { wedding: ResolvedWedding }) {
         {pick(w.invitation)}
       </p>
       {w.blessings ? (
-        <p data-reveal className="mx-auto mt-5 max-w-[52ch] text-[17px] italic leading-relaxed text-ink-3">
+        <p data-reveal className="mx-auto mt-5 max-w-[52ch] text-[17px] leading-relaxed text-ink-3">
           {pick(w.blessings)}
         </p>
       ) : null}
@@ -33,7 +33,7 @@ export function Families({ wedding: w }: { wedding: ResolvedWedding }) {
             <p className="text-[14px] text-gold">{pick(f.label)}</p>
             <p className="mt-4 text-[19px] leading-snug text-ink">{pick(f.parents)}</p>
             <Divider className="mx-auto my-5 w-24 text-gold/70" />
-            <p className="pb-1 font-display text-[32px] italic leading-[1.15] text-gold-2">{pick(f.child)}</p>
+            <p className="pb-1 display text-[32px] leading-[1.15] text-gold-2">{pick(f.child)}</p>
           </div>
         ))}
       </div>
@@ -46,13 +46,13 @@ export function Families({ wedding: w }: { wedding: ResolvedWedding }) {
       ) : null}
 
       {w.kidsLine ? (
-        <p data-reveal className="mx-auto mt-10 max-w-md text-[18px] italic text-ink-2">
+        <p data-reveal className="mx-auto mt-10 max-w-md text-[18px] text-ink-2">
           {pick(w.kidsLine)}
         </p>
       ) : null}
 
       {call ? (
-        <p data-reveal className="mx-auto mt-14 max-w-[30ch] pb-1 font-display text-[clamp(28px,6.5vw,40px)] italic leading-[1.25] text-gold-2">
+        <p data-reveal className="mx-auto mt-14 max-w-[30ch] pb-1 display text-[clamp(28px,6.5vw,40px)] leading-[1.25] text-gold-2">
           {fill(t("presenceCall"), { call })}
         </p>
       ) : null}

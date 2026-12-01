@@ -1,9 +1,9 @@
 /**
  * Theme contract. Every site's src/theme must export these names.
  *
- * Design 4, Kalyanam (Telugu): paper, kumkum brick as the ONE accent, mango-leaf olive for ornament only.
- * Type: Ramaraja (Telugu and Latin display), Anek Telugu (text). No gradient text, no italics.
- * Shapes: imagery uses the mandapam arch; buttons and chips are pills; containers and inputs are 16px.
+ * Design 4, Kalyanam (Telugu): a printed subhalekha. Jasmine white paper, maroon ink, kumkum red as the ONE accent.
+ * Type: Gloock (Latin display), Tenali Ramakrishna (Telugu display), Anek Telugu (text). No gradient text, no italics.
+ * Shapes: imagery uses the gopuram silhouette; buttons and chips are pills; containers and inputs are 16px.
  * Imagery: real red silk (the thera), real Pochampally ikat with pearls. No couple photos.
  */
 import type { ThemeOverrides } from "@/engine/components/overrides";
@@ -17,6 +17,6 @@ export const overrides: ThemeOverrides = { Hero };
 
 export const theme = {
   name: "Kalyanam",
-  /** Talambralu: turmeric rice and pearls; also jasmine when the thera drops. */
-  petalColors: ["#E8B634", "#F2C94C", "#D9A21B", "#FFFDF5", "#F7F1DE"],
+  /** Talambralu: turmeric rice, pearls and a pinch of kumkum; also jasmine when the thera drops. */
+  petalColors: ["#E2A72E", "#EBBF52", "#FFFFFF", "#F2F1EC", "#C3261C"],
 } as const;

@@ -24,7 +24,7 @@ export function Countdown({ target }: { target: string }) {
   const parts = now === null ? null : countdownParts(target, now);
 
   if (parts?.done) {
-    return <p className="font-display text-2xl italic text-gold-2">{t("celebrating")}</p>;
+    return <p className="display text-2xl text-gold-2">{t("celebrating")}</p>;
   }
 
   return (

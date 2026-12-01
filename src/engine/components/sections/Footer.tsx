@@ -19,7 +19,7 @@ export function Footer({ wedding: w }: { wedding: ResolvedWedding }) {
       >
         <Mandala className="w-full text-gold" />
       </div>
-      <p data-reveal className="relative pb-1 font-display text-[clamp(38px,9vw,68px)] italic leading-[1.15] text-gold-2">
+      <p data-reveal className="relative pb-1 display text-[clamp(38px,9vw,68px)] leading-[1.15] text-gold-2">
         {pick(w.closing)}
       </p>
       <Divider className="relative mx-auto mt-8 w-40 text-gold" />

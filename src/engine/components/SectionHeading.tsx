@@ -4,7 +4,7 @@ import { Divider } from "@/theme";
 export function SectionHeading({ title, hint, id }: { title: string; hint?: string; id?: string }) {
   return (
     <div className="text-center" data-reveal>
-      <h2 id={id} className="pb-1 font-display text-[clamp(40px,9.5vw,64px)] italic leading-[1.1] text-ink">
+      <h2 id={id} className="pb-1 display text-[clamp(40px,9.5vw,64px)] leading-[1.1] text-ink">
         {title}
       </h2>
       <Divider className="mx-auto mt-4 w-40 text-gold" />

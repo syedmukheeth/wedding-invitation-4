@@ -65,7 +65,7 @@ export function Rsvp({ wedding: w, events: list }: { wedding: ResolvedWedding; e
         hint={w.rsvpDeadline ? `${t("rsvpBy")} ${formatDate(w.rsvpDeadline, lang)}` : undefined}
       />
       {v.seats ? (
-        <p data-reveal className="mx-auto mt-6 max-w-md text-center font-display text-[24px] italic text-gold-2">
+        <p data-reveal className="mx-auto mt-6 max-w-md text-center display text-[24px] text-gold-2">
           {fill(t(v.seats > 1 ? "seatsKept" : "seatKept"), { seats: v.seats })}
         </p>
       ) : null}
@@ -73,7 +73,7 @@ export function Rsvp({ wedding: w, events: list }: { wedding: ResolvedWedding; e
       <div data-reveal className="mx-auto mt-12 max-w-xl rounded-2xl border border-gold/25 bg-bg-2 p-6 sm:p-9">
         {status === "done" ? (
           <div className="py-10 text-center" role="status">
-            <p className="pb-1 font-display text-[34px] italic leading-[1.2] text-gold-2">
+            <p className="pb-1 display text-[34px] leading-[1.2] text-gold-2">
               {attending ? t("thanksYes") : t("thanksNo")}
             </p>
             {w.sample ? <p className="mt-6 text-[15px] text-ink-3">{t("demoNote")}</p> : null}

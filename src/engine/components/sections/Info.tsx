@@ -23,7 +23,7 @@ export function Info({ wedding: w }: { wedding: ResolvedWedding }) {
           <div key={c.title.en} data-reveal className="flex gap-5 border-t border-gold/20 py-7">
             <InfoIcon name={c.icon} className="mt-1 h-6 w-6 shrink-0 text-gold" />
             <div>
-              <dt className="pb-1 font-display text-[25px] italic leading-[1.15] text-ink">{pick(c.title)}</dt>
+              <dt className="pb-1 display text-[25px] leading-[1.15] text-ink">{pick(c.title)}</dt>
               <dd className="mt-1 text-[17px] leading-relaxed text-ink-2">
                 {pick(c.body)}
                 {c.link ? (

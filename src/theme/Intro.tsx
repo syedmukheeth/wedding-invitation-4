@@ -62,15 +62,15 @@ export function Intro({ wedding: w, guestLine, onOpenStart, onBurst, onReveal, o
       </div>
       <button type="button" onClick={open} className="gate-hit absolute inset-0 grid place-items-center px-7 text-center" aria-label={`${t("openInvite")}: ${names}`}>
         <span className="gate-ui block">
-          <span lang="te" className="block font-local text-[clamp(30px,8vw,40px)] text-[#fbe9c6]">
+          <span lang="te" className="block font-local text-[clamp(30px,8vw,40px)] text-jasmine-2">
             శుభలేఖ
           </span>
-          <span className="mt-6 block text-[19px] text-[#fff6e4]">{guestLine}</span>
-          <span className="mt-1 block text-[16px] text-[#f1dcbd]">{t("invitedTo")}</span>
-          <span className="mt-5 block font-display text-[clamp(44px,12vw,64px)] leading-[1.2] text-[#fff6e4]">{pick(w.couple.a.short)}</span>
-          <span className="block text-[18px] text-[#fbe9c6]">{t("amp")}</span>
-          <span className="block font-display text-[clamp(44px,12vw,64px)] leading-[1.2] text-[#fff6e4]">{pick(w.couple.b.short)}</span>
-          <span className="mt-6 block text-[16px] text-[#f1dcbd]">
+          <span className="mt-6 block text-[19px] text-jasmine">{guestLine}</span>
+          <span className="mt-1 block text-[16px] text-jasmine-2">{t("invitedTo")}</span>
+          <span className="mt-5 block font-display text-[clamp(44px,12vw,64px)] leading-[1.2] text-jasmine">{pick(w.couple.a.short)}</span>
+          <span className="block text-[18px] text-jasmine-2">{t("amp")}</span>
+          <span className="block font-display text-[clamp(44px,12vw,64px)] leading-[1.2] text-jasmine">{pick(w.couple.b.short)}</span>
+          <span className="mt-6 block text-[16px] text-jasmine-2">
             {formatDate(w.weddingDate, lang, { weekday: true })}
             <br />
             {pick(w.city)}

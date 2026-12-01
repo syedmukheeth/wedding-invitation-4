@@ -1,13 +1,18 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useId, useRef, type ReactNode } from "react";
 import { dateParts } from "../../lib/dates";
 import { gsap, MOTION, useGSAP } from "../../lib/gsap";
 import { useLang } from "../../lib/i18n";
 import type { ResolvedWedding } from "../../types";
 import { Countdown } from "../Countdown";
 
-/** Opening card: invocation, names, one invitation sentence with date and place, countdown. */
+/**
+ * The names are a window. The page starts as a solid ground with the couple's names cut out of it,
+ * so the venue shows only through the letters. Scrolling pushes the camera through the letters
+ * until the ground falls away and the whole venue is on screen, then the invitation line arrives.
+ * Reduced motion: a plain photograph with the names and the line, no pinning.
+ */
 export function Hero({
   wedding: w,
   guestLine,
@@ -18,49 +23,43 @@ export function Hero({
   revealed: boolean;
 }) {
   const root = useRef<HTMLElement>(null);
+  const maskId = `names-${useId().replace(/:/g, "")}`;
   const { t, pick, lang } = useLang();
   const d = dateParts(w.weddingDate, lang);
   const avif = w.heroImage.src.replace(/\.(webp|jpg|jpeg|png)$/, ".avif");
+  const a = pick(w.couple.a.short);
+  const b = pick(w.couple.b.short);
 
+  // The cut-out letters settle in once the gate has opened.
   useGSAP(
     () => {
-      const q = gsap.utils.selector(root);
       const mm = gsap.matchMedia();
-      mm.add(MOTION, (ctx) => {
-        const { reduce } = ctx.conditions as { reduce: boolean };
-        const items = q("[data-hero]");
-        if (reduce) {
-          gsap.set(items, { autoAlpha: 1 });
-          return;
-        }
+      mm.add(MOTION.animate, () => {
         if (!revealed) {
-          gsap.set(items, { autoAlpha: 0 });
+          gsap.set(".nw-svg", { autoAlpha: 0 });
           return;
         }
-        const tl = gsap.timeline({ defaults: { ease: "expo.out", duration: 1.4 } });
-        tl.fromTo(q(".hero-img"), { scale: 1.12 }, { scale: 1, duration: 2.8, ease: "power2.out" }, 0)
-          .fromTo(q('[data-hero="a"]'), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0 }, 0.15)
-          .fromTo(
-            q('[data-hero="b"]'),
-            { autoAlpha: 0, y: 36, filter: "blur(10px)" },
-            { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 1.8 },
-            0.3,
-          )
-          .fromTo(q('[data-hero="c"]'), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, stagger: 0.12 }, 0.9);
+        gsap.fromTo(".nw-svg", { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 1.6, ease: "expo.out" });
       });
       return () => mm.revert();
     },
     { dependencies: [revealed], scope: root, revertOnUpdate: true },
   );
 
-  // Scrolling away: the palace drifts closer and the names settle back, like a slow push-in.
+  // The push through the letters.
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION.animate, () => {
-        const st = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };
-        gsap.to(".hero-bg", { scale: 1.14, yPercent: 8, ease: "none", scrollTrigger: st });
-        gsap.to(".hero-title", { scale: 0.86, ease: "none", scrollTrigger: st });
+        const tl = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: { trigger: root.current, start: "top top", end: "bottom bottom", scrub: 0.6 },
+        });
+        tl.fromTo(".nw-photo", { scale: 1.3 }, { scale: 1, duration: 1 }, 0)
+          .to(".nw-mask", { scale: 9, duration: 0.62, ease: "power2.in" }, 0)
+          .to(".nw-mask", { autoAlpha: 0, duration: 0.12 }, 0.5)
+          .fromTo(".nw-shade", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.5)
+          .fromTo(".nw-copy > *", { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, stagger: 0.06, duration: 0.2 }, 0.62);
       });
       return () => mm.revert();
     },
@@ -68,51 +67,58 @@ export function Hero({
   );
 
   return (
-    <header
-      ref={root}
-      className="hero relative isolate flex min-h-svh flex-col items-center justify-center overflow-hidden px-6 pb-20 pt-16 text-center"
-    >
-      <div className="hero-bg absolute inset-0 -z-10" aria-hidden>
+    <header ref={root} className="namewin relative h-[280svh]">
+      <h1 className="sr-only">
+        {a} {t("amp")} {b}
+      </h1>
+      <div className="nw-stage sticky top-0 h-svh overflow-hidden">
         <picture>
           <source srcSet={avif} type="image/avif" />
           <img
             src={w.heroImage.src}
             alt=""
-            className="hero-img h-full w-full object-cover"
+            className="nw-photo absolute inset-0 h-full w-full object-cover"
             style={{ objectPosition: w.heroImage.focus }}
             decoding="async"
+            fetchPriority="high"
           />
         </picture>
-        <div className="hero-shade absolute inset-0" />
-      </div>
+        <div className="nw-shade absolute inset-0" aria-hidden />
 
-      {w.sample ? (
-        <span data-hero="c" className="sample-badge absolute end-4 top-4">
-          {t("sample")}
-        </span>
-      ) : null}
+        <div className="nw-mask absolute inset-0" aria-hidden>
+          <svg className="nw-svg h-full w-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+                <rect width="100%" height="100%" fill="white" />
+                <text x="50%" y="41%" textAnchor="middle" dominantBaseline="middle" className="nw-name" fill="black">
+                  {a}
+                </text>
+                <text x="50%" y="53%" textAnchor="middle" dominantBaseline="middle" className="nw-amp" fill="black">
+                  {t("amp")}
+                </text>
+                <text x="50%" y="65%" textAnchor="middle" dominantBaseline="middle" className="nw-name" fill="black">
+                  {b}
+                </text>
+              </mask>
+            </defs>
+            <rect width="100%" height="100%" className="nw-ground" mask={`url(#${maskId})`} />
+          </svg>
+          <p className="nw-date absolute inset-x-0 bottom-[9svh] text-center text-[15px] text-ink-2">
+            {d.day} {d.month} {d.year}, {pick(w.city)}
+          </p>
+        </div>
 
-      {w.invocation ? (
-        <p data-hero="a" className="font-local text-[16px] text-gold-2">
-          {w.invocation.line}
-        </p>
-      ) : null}
-
-      <h1 data-hero="b" className="hero-title mt-7 pb-2 font-display italic leading-[1.1]">
-        <span className="foil block text-[clamp(60px,16vw,132px)]">{pick(w.couple.a.short)}</span>
-        <span className="my-1 block font-caps text-[14px] not-italic tracking-[0.2em] text-gold">{t("amp")}</span>
-        <span className="foil block text-[clamp(60px,16vw,132px)]">{pick(w.couple.b.short)}</span>
-      </h1>
-
-      <p data-hero="c" className="mx-auto mt-6 max-w-[32ch] text-[19px] leading-relaxed text-ink">
-        <span className="text-gold-2">{guestLine}</span>, {t("heroInvite")}
-        <span className="mt-3 block font-caps text-[13px] not-italic tracking-[0.1em] text-ink-2">
-          {d.weekday}, {d.day} {d.month} {d.year}, {pick(w.city)}
-        </span>
-      </p>
-
-      <div data-hero="c" className="mt-10">
-        <Countdown target={w.mainISO} />
+        <div className="nw-copy absolute inset-x-0 bottom-0 flex flex-col items-center px-6 pb-[10svh] text-center">
+          {w.sample ? <span className="sample-badge mb-6">{t("sample")}</span> : null}
+          <p className="display max-w-[22ch] pb-1 text-[clamp(30px,7.5vw,54px)] leading-[1.12] text-ink">{guestLine}</p>
+          <p className="mt-3 max-w-[34ch] text-[18px] leading-relaxed text-ink-2">{t("heroInvite")}</p>
+          <p className="mt-4 text-[15px] text-ink-2">
+            {d.weekday}, {d.day} {d.month} {d.year}, {pick(w.city)}
+          </p>
+          <div className="mt-8">
+            <Countdown target={w.mainISO} />
+          </div>
+        </div>
       </div>
     </header>
   );

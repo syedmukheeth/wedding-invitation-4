@@ -528,8 +528,8 @@ html.scroll-locked body {
   padding: 0.45rem 1.1rem;
   border-radius: 9999px;
   border: 1px solid rgb(var(--accent-rgb) / 0.35);
-  /* Solid enough to read on its own: a backdrop blur here is re-sampled on every scroll frame. */
-  background: rgb(var(--bg-rgb) / 0.95);
+  /* Solid, so text scrolling underneath never ghosts through the label. No backdrop blur: it is re-sampled on every scroll frame. */
+  background: rgb(var(--bg-rgb));
   font-size: 15px;
   white-space: nowrap;
   opacity: 0;

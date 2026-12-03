@@ -51,7 +51,8 @@ export function Chapters({ wedding: w, events, signature }: { wedding: ResolvedW
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION.animate, () => {
-        const rtl = document.documentElement.dir === "rtl";
+        // From the language context: the provider sets <html dir> in an effect, after this layout effect runs.
+        const rtl = dir === "rtl";
         const q = gsap.utils.selector(root);
 
         // Days: vertical scroll pans the strip sideways.
@@ -63,7 +64,7 @@ export function Chapters({ wedding: w, events, signature }: { wedding: ResolvedW
           gsap.to(track, {
             x: () => (rtl ? distance() : -distance()),
             ease: "none",
-            scrollTrigger: { ...span, pin: true, scrub: 1, invalidateOnRefresh: true },
+            scrollTrigger: { ...span, pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true },
           });
           q(".day-num").forEach((n) =>
             gsap.fromTo(n, { yPercent: 16 }, { yPercent: -16, ease: "none", scrollTrigger: { ...span, scrub: true } }),
@@ -141,7 +142,7 @@ export function Chapters({ wedding: w, events, signature }: { wedding: ResolvedW
                 <span className="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-6">
                   <span className="display text-[24px] text-white">{fill(t("day"), { n })}</span>
                   <span className="text-[15px] text-white/80">
-                    {d.weekday}, {d.day} {d.month}
+                    {d.weekday}{t("comma")}{d.day} {d.month}
                   </span>
                   <span className="mt-3 flex flex-col">
                     {fns.map((e) => (
@@ -189,7 +190,7 @@ function Title({ e, day }: { e: ResolvedEvent; day: number }) {
       <p className="text-[15px] text-ink-2">
         <span className="display text-gold">{fill(t("day"), { n: day })}</span>
         <span className="mx-2 opacity-50">/</span>
-        {d.weekday}, {d.day} {d.month}
+        {d.weekday}{t("comma")}{d.day} {d.month}
       </p>
       <h3 id={`fn-${e.id}-title`} className={`display mt-2 leading-[0.95] text-ink ${long ? "text-[clamp(44px,13.5vw,150px)]" : "text-[clamp(60px,18vw,172px)]"}`}>
         <span className="block overflow-hidden pb-[0.1em]">
@@ -202,7 +203,7 @@ function Title({ e, day }: { e: ResolvedEvent; day: number }) {
         </p>
       ) : null}
       <p className="mt-3 text-[17px] text-ink-2">
-        {formatTimeRange(e.start, e.end, lang)}, {pick(e.venue.name)}
+        {formatTimeRange(e.start, e.end, lang)}{t("comma")}{pick(e.venue.name)}
       </p>
     </>
   );
@@ -297,7 +298,7 @@ function Details({ e, w }: { e: ResolvedEvent; w: ResolvedWedding }) {
             {formatTimeRange(e.start, e.end, lang)}
             {e.highlight ? (
               <span className="block text-gold">
-                {pick(e.highlight.label)}, {formatTime(e.highlight.time, lang)}
+                {pick(e.highlight.label)}{t("comma")}{formatTime(e.highlight.time, lang)}
               </span>
             ) : null}
             {theirs ? <span className="block text-[15px] text-ink-3">{fill(t("yourClock"), { time: theirs })}</span> : null}

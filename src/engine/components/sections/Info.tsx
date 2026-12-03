@@ -28,7 +28,7 @@ export function Info({ wedding: w }: { wedding: ResolvedWedding }) {
                 {pick(c.body)}
                 {c.link ? (
                   <a
-                    className="mt-2 block text-gold underline underline-offset-4"
+                    className="mt-1 flex min-h-11 w-fit items-center text-gold underline underline-offset-4"
                     href={c.link.href}
                     target="_blank"
                     rel="noopener noreferrer"

@@ -78,7 +78,7 @@ export function dateParts(date: string, lang: Lang) {
 export function formatDate(date: string, lang: Lang, opts: { weekday?: boolean } = {}) {
   const p = dateParts(date, lang);
   const core = `${p.day} ${p.month} ${p.year}`;
-  return opts.weekday ? `${p.weekday}, ${core}` : core;
+  return opts.weekday ? `${p.weekday}${lang === "ur" ? "، " : ", "}${core}` : core;
 }
 
 const PERIOD: Record<Lang, (h: number) => string> = {

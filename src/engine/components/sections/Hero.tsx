@@ -104,7 +104,7 @@ export function Hero({
             <rect width="100%" height="100%" className="nw-ground" mask={`url(#${maskId})`} />
           </svg>
           <p className="nw-date absolute inset-x-0 bottom-[9svh] text-center text-[15px] text-ink-2">
-            {d.day} {d.month} {d.year}, {pick(w.city)}
+            {d.day} {d.month} {d.year}{t("comma")}{pick(w.city)}
           </p>
         </div>
 
@@ -113,7 +113,7 @@ export function Hero({
           <p className="display max-w-[22ch] pb-1 text-[clamp(30px,7.5vw,54px)] leading-[1.12] text-ink">{guestLine}</p>
           <p className="mt-3 max-w-[34ch] text-[18px] leading-relaxed text-ink-2">{t("heroInvite")}</p>
           <p className="mt-4 text-[15px] text-ink-2">
-            {d.weekday}, {d.day} {d.month} {d.year}, {pick(w.city)}
+            {d.weekday}{t("comma")}{d.day} {d.month} {d.year}{t("comma")}{pick(w.city)}
           </p>
           <div className="mt-8">
             <Countdown target={w.mainISO} />

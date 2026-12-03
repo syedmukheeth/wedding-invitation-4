@@ -9,6 +9,8 @@ import { useGSAP } from "@gsap/react";
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, useGSAP);
   gsap.defaults({ ease: "expo.out", duration: 0.9 });
+  // Phones resize the viewport when the address bar shows or hides; refreshing then makes pinned scenes jump.
+  ScrollTrigger.config({ ignoreMobileResize: true });
 }
 
 /** Motion queries shared by every animated component (reduced motion is a real branch). */

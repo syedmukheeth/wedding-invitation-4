@@ -419,8 +419,9 @@ html.scroll-locked body {
   background: var(--color-bg-3);
   isolation: isolate;
 }
+/* Dark enough under the text even when the photo is pale (a garland on white, a lit sky). */
 .day-shade {
-  background: linear-gradient(to bottom, rgb(12 8 8 / 0.05) 25%, rgb(12 8 8 / 0.78) 100%);
+  background: linear-gradient(to bottom, rgb(12 8 8 / 0.04) 22%, rgb(12 8 8 / 0.5) 55%, rgb(12 8 8 / 0.86) 100%);
 }
 .day-num {
   font-size: clamp(150px, 36vw, 320px);
@@ -527,9 +528,8 @@ html.scroll-locked body {
   padding: 0.45rem 1.1rem;
   border-radius: 9999px;
   border: 1px solid rgb(var(--accent-rgb) / 0.35);
-  background: rgb(var(--bg-rgb) / 0.86);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  /* Solid enough to read on its own: a backdrop blur here is re-sampled on every scroll frame. */
+  background: rgb(var(--bg-rgb) / 0.95);
   font-size: 15px;
   white-space: nowrap;
   opacity: 0;
@@ -591,6 +591,7 @@ html.scroll-locked body {
 }
 .studio-mark {
   display: inline-flex;
+  min-height: 44px;
   align-items: center;
   gap: 0.5rem;
   font-family: var(--font-newsreader), Georgia, serif;

@@ -122,13 +122,13 @@ dt:lang(te) {
 /* Wide screens: crop the right edge of the photo, where another fabric shows. */
 @media (min-aspect-ratio: 1/1) {
   .thera {
-    background-size: 118% auto, auto;
+    background-size: 128% auto, auto;
     background-position: 0% 38%, 0 0;
   }
 }
 /* Darkest behind the words, so the border still shows at the edges. */
 .thera-shade {
-  background: radial-gradient(80% 58% at 50% 46%, rgb(40 6 10 / 0.68), rgb(40 6 10 / 0.3) 85%);
+  background: radial-gradient(88% 62% at 50% 47%, rgb(40 6 10 / 0.82), rgb(40 6 10 / 0.6) 55%, rgb(40 6 10 / 0.3) 92%);
 }
 .cta-pill {
   display: inline-flex;

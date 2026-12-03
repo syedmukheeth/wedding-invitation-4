@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useAudio } from "../lib/audio";
 import { formatDate } from "../lib/dates";
 import { useLang } from "../lib/i18n";
@@ -10,6 +11,45 @@ export function FloatingControls({ wedding: w, visible }: { wedding: ResolvedWed
   const { t, lang, languages, setLang } = useLang();
   const audio = useAudio();
   const nextLang = languages[(languages.indexOf(lang) + 1) % languages.length];
+
+  // On a phone the buttons sit over the right edge of the text column. They step aside while the guest
+  // reads on (scrolling down) and come back on any scroll up, like a browser toolbar.
+  const [readingOn, setReadingOn] = useState(false);
+  useEffect(() => {
+    if (!visible) return;
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 12) return;
+      setReadingOn(y > last && y > window.innerHeight * 0.5);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [visible]);
+
+  // They also stay away while the RSVP form or the studio links reach the bottom of the screen,
+  // so they never cover a field or a link.
+  const [covered, setCovered] = useState(false);
+  useEffect(() => {
+    if (!visible) return;
+    const targets = document.querySelectorAll("#rsvp, .studio");
+    if (!targets.length) return;
+    const inView = new Set<Element>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) inView.add(e.target);
+          else inView.delete(e.target);
+        }
+        setCovered(inView.size > 0);
+      },
+      { rootMargin: "-68% 0px 0px 0px" },
+    );
+    targets.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [visible]);
+  const shown = visible && !covered && !readingOn;
 
   const share = async () => {
     const url = `${window.location.origin}${window.location.pathname}`;
@@ -29,7 +69,7 @@ export function FloatingControls({ wedding: w, visible }: { wedding: ResolvedWed
   return (
     <div
       className={`fixed right-4 z-50 flex flex-col gap-3 transition-all duration-700 ${
-        visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
+        shown ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
       }`}
       style={{ bottom: "max(18px, env(safe-area-inset-bottom))" }}
     >

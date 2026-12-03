@@ -19,6 +19,8 @@ export const UI = {
   dear: { en: "Dear", hi: "प्रिय", te: "ప్రియమైన", ur: "عزیز" },
   defaultGuest: { en: "family and friends", hi: "स्वजन", te: "బంధుమిత్రులు", ur: "اہلِ خانہ و احباب" },
   amp: { en: "&", hi: "संग", te: "&", ur: "اور" },
+  /** List separator: Urdu uses the Arabic comma. */
+  comma: { en: ", ", hi: ", ", te: ", ", ur: "، " },
   days: { en: "Days", hi: "दिन", te: "రోజులు", ur: "دن" },
   hours: { en: "Hours", hi: "घंटे", te: "గంటలు", ur: "گھنٹے" },
   minutes: { en: "Minutes", hi: "मिनट", te: "నిమిషాలు", ur: "منٹ" },
@@ -89,4 +91,4 @@ export const UI = {
 export type UIKey = keyof typeof UI;
 
 /** Native names for the language switcher. */
-export const LANG_LABEL = { en: "EN", hi: "हिं", te: "తె", ur: "اُر" } as const;
+export const LANG_LABEL = { en: "EN", hi: "हिं", te: "తె", ur: "اردو" } as const;

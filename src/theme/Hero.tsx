@@ -9,6 +9,9 @@ import { useLang } from "@/engine/lib/i18n";
 import { Divider, Muggu } from "./ornaments";
 
 /** A printed subhalekha: a Kanjeevaram temple border, the muggu drawing itself behind the names in kumkum. */
+/** The invite sentence follows the guest's name after a comma, so it starts in lower case (scripts without case are unchanged). */
+const afterName = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+
 export function Hero({ wedding: w, guestLine, revealed }: HeroProps) {
   const root = useRef<HTMLElement>(null);
   const { t, pick, lang } = useLang();
@@ -43,8 +46,9 @@ export function Hero({ wedding: w, guestLine, revealed }: HeroProps) {
     { dependencies: [revealed], scope: root, revertOnUpdate: true },
   );
 
+  // On phones the content starts below the toran and the sample badge, so the badge never sits on the invocation.
   return (
-    <header ref={root} className="hero relative isolate flex min-h-svh flex-col items-center justify-center overflow-hidden px-6 pb-20 pt-28 text-center md:pt-36">
+    <header ref={root} className="hero relative isolate flex min-h-svh flex-col items-center justify-center overflow-hidden px-6 pb-20 pt-[calc(min(150vw,860px)/8+66px)] text-center md:pt-36">
       <div className="paper-world absolute inset-0 -z-20" aria-hidden />
       <div className="pasupu -bottom-[60px] -left-[70px] -z-10" aria-hidden />
       <div className="pasupu -bottom-[80px] -right-[60px] -z-10 rotate-[130deg]" aria-hidden />
@@ -82,11 +86,13 @@ export function Hero({ wedding: w, guestLine, revealed }: HeroProps) {
       </div>
 
       <p data-hero="c" className="mx-auto max-w-[34ch] text-[18px] leading-relaxed text-ink-2">
-        <span className="text-ink">{guestLine}</span>, {t("heroInvite")}
+        <span className="text-ink">{guestLine}</span>, {afterName(t("heroInvite"))}
       </p>
       {main?.highlight ? (
-        <p data-hero="c" className="mt-4 text-[17px] text-gold-2">
-          {pick(main.highlight.label)}: {d.weekday}, {d.day} {d.month} {d.year}, {formatTime(main.highlight.time, lang)}
+        <p data-hero="c" className="mt-4 text-balance text-[17px] text-gold-2">
+          {/* Date and time each stay on one line, so "AM" never wraps on its own. */}
+          {pick(main.highlight.label)}: {d.weekday}, <span className="whitespace-nowrap">{d.day} {d.month} {d.year},</span>{" "}
+          <span className="whitespace-nowrap">{formatTime(main.highlight.time, lang)}</span>
         </p>
       ) : null}
       <p data-hero="c" className="mt-1 text-[16px] text-ink-2">

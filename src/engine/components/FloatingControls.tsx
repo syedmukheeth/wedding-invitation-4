@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAudio } from "../lib/audio";
 import { formatDate } from "../lib/dates";
 import { useLang } from "../lib/i18n";
@@ -49,7 +49,43 @@ export function FloatingControls({ wedding: w, visible }: { wedding: ResolvedWed
     targets.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, [visible]);
-  const shown = visible && !covered && !readingOn;
+
+  // Near the top nothing has scrolled the hero away yet, and on a short phone its last line (often the
+  // countdown) sits where the buttons are. There they wait until no text is underneath. They come in once
+  // the hero has settled, and the check runs again on scroll near the top and after a language change.
+  const box = useRef<HTMLDivElement>(null);
+  const settled = useRef(false);
+  const [overText, setOverText] = useState(true);
+  useEffect(() => {
+    if (!visible) return;
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const el = box.current;
+      if (!el) return;
+      setOverText(window.scrollY < window.innerHeight * 0.5 && coversText(el));
+    };
+    const soon = () => {
+      if (settled.current && !frame) frame = requestAnimationFrame(check);
+    };
+    const first = window.setTimeout(
+      () => {
+        settled.current = true;
+        check();
+      },
+      settled.current ? 300 : 2600,
+    );
+    window.addEventListener("scroll", soon, { passive: true });
+    window.addEventListener("resize", soon);
+    return () => {
+      window.clearTimeout(first);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", soon);
+      window.removeEventListener("resize", soon);
+    };
+  }, [visible, lang]);
+
+  const shown = visible && !covered && !readingOn && !overText;
 
   const share = async () => {
     const url = `${window.location.origin}${window.location.pathname}`;
@@ -68,6 +104,7 @@ export function FloatingControls({ wedding: w, visible }: { wedding: ResolvedWed
 
   return (
     <div
+      ref={box}
       className={`fixed right-4 z-50 flex flex-col gap-3 transition-all duration-700 ${
         shown ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
       }`}
@@ -109,4 +146,41 @@ export function FloatingControls({ wedding: w, visible }: { wedding: ResolvedWed
       </button>
     </div>
   );
+}
+
+/** True when visible text lies under the buttons' resting place. Only the elements under it are looked at. */
+function coversText(fabs: HTMLElement): boolean {
+  const rect = fabs.getBoundingClientRect();
+  // Measure where the buttons rest, not where their show or hide slide has them right now.
+  const slide = parseFloat(getComputedStyle(fabs).translate.split(" ")[1] ?? "") || 0;
+  const top = rect.top - slide - 4;
+  const bottom = rect.bottom - slide + 4;
+  const left = rect.left - 4;
+  const right = rect.right + 4;
+  const looked = new Set<Element>();
+  for (let y = top + 6; y < bottom; y += 10) {
+    for (const x of [left + 6, (left + right) / 2, right - 6]) {
+      for (const el of document.elementsFromPoint(x, y)) {
+        if (looked.has(el) || fabs.contains(el)) continue;
+        looked.add(el);
+        if (!showing(el)) continue;
+        for (const node of el.childNodes) {
+          if (node.nodeType !== Node.TEXT_NODE || !node.textContent?.trim()) continue;
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          for (const r of range.getClientRects()) {
+            if (r.left < right && r.right > left && r.top < bottom && r.bottom > top) return true;
+          }
+        }
+      }
+    }
+  }
+  return false;
+}
+
+function showing(el: Element): boolean {
+  for (let e: Element | null = el; e && e !== document.body; e = e.parentElement) {
+    if (getComputedStyle(e).opacity === "0") return false;
+  }
+  return true;
 }

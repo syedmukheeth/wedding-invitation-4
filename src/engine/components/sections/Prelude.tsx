@@ -23,7 +23,7 @@ export function Prelude({ wedding: w }: { wedding: ResolvedWedding }) {
       mm.add(MOTION.animate, () => {
         const st = { trigger: root.current, start: "top 75%", end: "center center", scrub: true };
         gsap.fromTo(".prelude-line", { clipPath: "inset(0% 0% 100% 0%)", y: 30 }, { clipPath: "inset(0% 0% 0% 0%)", y: 0, ease: "none", scrollTrigger: st });
-        gsap.fromTo(".prelude-sub", { autoAlpha: 0 }, { autoAlpha: 1, ease: "none", scrollTrigger: { ...st, start: "top 30%", end: "center 40%" } });
+        if (sub) gsap.fromTo(".prelude-sub", { autoAlpha: 0 }, { autoAlpha: 1, ease: "none", scrollTrigger: { ...st, start: "top 30%", end: "center 40%" } });
         gsap.fromTo(".prelude .clip", { scale: 1.2, opacity: 0.25 }, { scale: 1, opacity: 0.75, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "center center", scrub: true } });
       });
       return () => mm.revert();

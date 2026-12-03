@@ -64,7 +64,7 @@ function Invite({ wedding }: { wedding: ResolvedWedding }) {
   );
 
   const onOpenStart = useCallback(() => startMusic(), [startMusic]);
-  const onBurst = useCallback((x: number, y: number) => petals.current?.burst({ x, y, count: 80 }), []);
+  const onBurst = useCallback((x: number, y: number) => petals.current?.burst({ x, y, count: 50 }), []);
   const onReveal = useCallback(() => {
     window.scrollTo(0, 0);
     unlock();

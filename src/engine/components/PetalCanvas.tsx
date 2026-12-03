@@ -102,12 +102,14 @@ export function PetalCanvas({ colors, ref }: { colors: string[]; ref?: Ref<Petal
         p.vy += 0.17 * dt;
         p.vx *= Math.pow(0.985, dt);
         p.vy *= Math.pow(0.985, dt);
+        // burst petals fade out within about 3 seconds so they never sit over the names
+        p.alpha *= Math.pow(0.985, dt);
       }
       p.phase += p.vPhase * dt;
       p.x += (p.vx + Math.sin(p.phase) * 0.55) * dt;
       p.y += p.vy * dt;
       p.rot += p.vr * dt;
-      if (p.y > st.h + 30 || p.x < -40 || p.x > st.w + 40) return false;
+      if (p.y > st.h + 30 || p.x < -40 || p.x > st.w + 40 || p.alpha < 0.03) return false;
 
       ctx.save();
       ctx.globalAlpha = p.alpha;
